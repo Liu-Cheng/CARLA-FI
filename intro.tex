@@ -1,15 +1,123 @@
-\section{Introduction} \label{sec:intro}
-Deep learning has become a key technology for autonomous driving. Unlike its deployment in conventional applications, deep learning in autonomous driving has stringent safety requirement. While deep learning models with intensive computation are increasingly deployed on specialized deep learning accelerators (DLA) for both higher performance and energy efficiency, the reliability of the underlying DLAs can dramatically affect the execution of the deep learning models according to the experiments in Section \ref{sec:evaluation}. Hence, reliable DLA design is imperative for functional safety in autonomous driving system. 
+\section{Introduction}\label{sec:intro}
+Autonomous driving increasingly relies on learned models to transform
+sensor observations into decisions that affect vehicle safety. Neural
+networks support perception and motion prediction in modular systems,
+while end-to-end driving policies learn to produce trajectories or
+control commands from sensor and navigation inputs. Recent approaches
+also integrate language understanding with driving actions, extending
+the role of AI in the decision process~\cite{biases,simlingo}.
+AI accelerators provide the computing capability needed to execute these
+workloads within the vehicle's latency and energy budgets. Their
+reliability consequently matters beyond the correctness of an isolated
+inference: an erroneous result can influence when the vehicle brakes,
+where it steers, and how it responds to other road
+users~\cite{drivesafety,vap}.
 
-Reliability design is not a new concept and there are many fault-tolerant design techniques such as triple modular redundancy (TMR) and ECC that can be used to improve the DLA reliability\cite{2019Design}. Nevertheless, as the influence of faults on the DLAs is closely related with the safety of autonomous driving, the reliability evaluation of the DLA design for autonomous driving system poses new design challenges. First, model level metrics such as model accuracy and intersection of union (IoU) are not always consistent with the safety metrics of the autonomous driving. For instance, when the color of a traffic light is mistakenly recognized due to hardware faults, the consequence of the wrong classifications from red to green and green to red is totally different from the safety point of view, while the influence on the classification accuracy is the same. Unlike the normal DLA design where the deep learning reliability fully depends on the algorithm, hardware faults can corrupt both the DLA functionality and the model reliability. As a result, the DLA reliability evaluation needs to be conducted in an autonomous driving system such that the DLA architecture and the model are evaluated at the same time to ensure the reliability metrics. Second, accurate fault simulation of DLAs can be extremely slow especially for the computation intensive deep learning processing, which essentially hinders the reliability evaluation of the DLAs for autonomous driving. Insufficient reliability evaluation may miss critical bugs and can cause safety problems at the later design iterations, which will incur much more design cost eventually. In summary, a systematical evaluation platform is required for highly reliable DLA design targeting at autonomous driving systems and the evaluation must be fast enough to ensure comprehensive reliability evaluation. 
+Hardware protection does not make every inference fault-free. Transient
+upsets can corrupt stored values or intermediate computations, while
+low-voltage operation reduces the margins available to accommodate
+process variation and changing operating conditions. Timing failures and
+memory errors have different physical causes, but both can expose
+incorrect numerical values to a neural network~\cite{thundervolt,lowvoltage,acceleratorprop}.
+Error-correcting codes, redundant execution, and runtime checks protect
+particular resources and error classes; their coverage depends on the
+implementation~\cite{designforsafety,diverseav}. A fault may be masked before
+it changes the reported inference result, detected and reported, or propagated to an
+incorrect output without an error indication. The last case is
+\emph{silent data corruption} (SDC). SDC is especially relevant to the
+driving stack because the receiving software may continue to use a
+plausible but incorrect prediction. Whether that prediction creates a
+hazard is a further, system-level question.
 
-\iffalse
+Conventional model-level metrics do not fully answer this question.
+Prediction disagreement, classification accuracy, and numerical output
+error quantify changes in model behavior, but do not encode the
+consequences of acting on those changes. For example, confusing a red
+traffic signal with a green one and making the reverse mistake each
+count as one classification error, although they can trigger different
+driving responses. For an end-to-end policy, a trajectory deviation of a
+given magnitude may remain within an empty lane or move the vehicle
+toward a nearby road user, depending on its direction and the surrounding
+scene. Safety-aware perception metrics capture some of this asymmetry
+within a fixed observation~\cite{ivmod}. Accelerator reliability
+assessment must additionally establish how a corrupted prediction
+changes the subsequent driving task before such metrics can inform
+protection priorities.
+
+The inference model is one component of that task. Its output passes
+through planning or control logic, becomes an applied steering or
+longitudinal command, and changes the vehicle's state. The changed state
+then determines the next observation. Controller behavior and subsequent
+predictions can attenuate an error or enable recovery; conversely, a brief
+error can consume a safety margin that later correct predictions cannot
+restore. Driving conditions affect both parts of this process. Reduced
+visibility can change the model's response to a fault, while road geometry,
+headway, and traffic interactions determine how much deviation the vehicle
+can tolerate. These effects need to be measured separately: a higher
+hazard rate in adverse conditions does not, by itself, show greater
+computational vulnerability. Nor does safe recovery in selected trials
+justify weakening the required safety objective.
+
+Prior work provides important foundations for this analysis. Accelerator
+fault injection characterizes how data representation and reuse influence
+error propagation through neural networks~\cite{acceleratorprop}.
+At the vehicle level, Kayotee studies propagation across the driving stack,
+DriveFI searches for critical faults using Bayesian methods, and
+DiverseAV exploits temporal data diversity to detect safety-critical
+errors~\cite{kayotee,drivefi,diverseav}. TGFI guides fault selection using
+neural-network sensitivity and evaluates the resulting driving behavior;
+TIARA combines model-level screening with vehicle-level reliability
+assessment~\cite{tgfi,tiara}. These studies motivate a joint view of
+computation and driving. For accelerator design, two related questions
+remain central: whether the error classes that most disturb a model are
+also those that most increase driving risk, and how that relationship
+changes with the driving environment and the downstream system's
+capacity to suppress errors.
+
+Answering these questions requires both broad scenario coverage and an
+explicit connection to hardware error effects. Detailed accelerator
+simulation can expose implementation-specific propagation, but repeating
+it throughout long driving trials limits the scale of an evaluation.
+Software fault injection supports larger campaigns~\cite{mrfi}, provided
+that its abstraction is stated. A bit flip in a tensor represents a numerical
+corruption visible to inference; it is not a one-to-one representation of
+a physical fault. A hardware event may instead be masked, terminate
+execution, or corrupt several values through data reuse~\cite{acceleratorprop}.
+An application-level analysis therefore needs to record the error's
+location, representation, timing, and lifetime, and distinguish risk
+conditional on those modeled errors from a chip's absolute failure rate.
+
+We present CARLA-FI, a CARLA-based fault injection and analysis framework
+for studying how AI hardware error effects influence autonomous driving.
+The framework connects three components with distinct roles. MRFI applies
+controlled numerical corruptions to selected weights or activations~\cite{mrfi};
+an agent adapter links those interventions to the driving model and its
+original controller; and CARLA supplies sensor observations, vehicle
+dynamics, and the evolving traffic scene~\cite{carlasim}. SimLingo provides
+the primary planned driving agent, with scenarios drawn from Bench2Drive
+to exercise different driving abilities~\cite{simlingo,bench2drive}.
+Aligned records connect each applied error to model predictions, vehicle
+commands, and physical outcomes. Predefined safety predicates identify
+hazard onset and recovery, while collision and task completion are
+recorded separately. Paired fault-free and injected trials estimate changes
+in hazard and collision incidence under the specified scenario and error
+distributions. By bypassing the model and holding an imposed prediction
+error fixed at the controller input, separate probes compare downstream
+responses across the tested conditions.
+
+The contributions of this work are as follows:
 \begin{itemize}
-    \item We propose a hybrid computing architecture for fault-tolerant DLAs. It has a DPPU seated along with the regular computing array to recompute all the processing mapped to faulty PEs in arbitrary locations. DPPU works concurrently with the original computing array and has no accuracy penalty nor performance penalty when the PE fault error rate is less than 3$\%$ . 
-    
-    \item We also investigate the approaches to degrade both the computing array and the redundant DPPU gracefully to ensure the functionality of the overall computing array under higher fault injection rate.
-    
-    \item We analyze the reliability of the proposed HCA with comprehensive experiments and the experiments reveal that HCA achieves much higher performance and reliability under various fault injection scenarios with minor chip area penalty when compared to prior redundancy design approaches. 
-    
+\item We present a modular framework that connects inference-level fault
+injection to CARLA driving tasks through an agent adapter. Its error
+specification and aligned observations make the modeled hardware effects
+and their propagation through the driving system explicit.
+\item We define an analysis of driving consequences that distinguishes
+model-output corruption, control response, hazard, collision, and
+recovery. Paired trials relate these outcomes to a fault-free baseline
+under a declared error distribution.
+\item We establish an evaluation protocol for comparing model sensitivity
+with driving risk across error classes and driving conditions. It combines
+fault campaigns, matched controller-input interventions, and a lower-level
+correspondence study to support reliability assessment without assuming
+that numerical error alone determines safety impact.
 \end{itemize}
-\fi

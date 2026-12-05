@@ -1,0 +1,38 @@
+\subsection{Mapping Accelerator Error Effects to Inference}
+
+An error class is defined by the tensor role, arithmetic format, affected
+bit or set of bits, and lifetime of the resulting corruption. These fields
+describe the observable error at a software boundary. For example, a
+corruption in a temporary operator result can be approximated by changing
+an activation consumed in one invocation. A corrupted stored parameter
+can be approximated by retaining a changed value across invocations.
+A below-tensor fault can also be masked, terminate execution, or affect
+multiple values. The trace records those categories separately whenever
+a lower-level reference is available.
+
+Let \(q\) index an error class and let \(\Delta_s(q)\) denote the excess
+hazard probability for that class in driving condition \(s\). Given a
+specified target distribution \(w_s(q)\), the corresponding excess risk
+conditional on the modeled intervention is
+\[
+                 \Delta_s(w) = \sum_q w_s(q)\,\Delta_s(q),
+                 \qquad \sum_q w_s(q)=1.
+\]
+Classes can therefore be oversampled in simulation and restored to the
+target distribution during analysis. A chip-independent campaign specifies
+software sampling weights. For a chip-specific interpretation, the weights
+would instead be derived from exposure and a calibrated distribution of
+observable effects. This requires a separate estimate of how often
+physical faults reach that boundary. The weighted estimate is conditional
+and has no units of failures per operating hour.
+
+Calibration uses matched inference inputs at a selected operator boundary.
+A lower-level injector or accelerator fault log supplies a reference
+distribution of visible corruption patterns. For each reference event,
+the comparison records whether the fault is masked upstream, reaches the
+chosen boundary, or terminates inference. For faults reaching the
+boundary, it compares patterns such as the number of altered elements,
+numeric magnitude, persistence, and model-output deviation. If an error
+class cannot be represented by the software injector, it is recorded
+as outside coverage. This procedure supplies evidence about the
+correspondence between the injector and a target implementation.

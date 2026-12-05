@@ -1,0 +1,15 @@
+\section{Discussion and Limitations}
+Risk estimates depend on the sampled scenarios and fault distribution.
+Estimating risk for a specific accelerator requires data on hardware fault
+rates, execution exposure, and hardware protection coverage.
+Trajectory interventions probe the downstream response to a specified
+error. The fault injection campaign separately estimates how often those
+errors arise under the declared sampling distribution.
+For design decisions, uncertainty comes from both the rollouts and the
+mapping from accelerator faults to workload-visible numerical errors. In the
+absence of architecture-specific occurrence rates, the framework reports
+risk conditional on error class and shows sensitivity to alternative class
+weights. A rank reversal between model error and vehicle risk identifies a
+candidate for further hardware investigation. It does not determine the
+optimal protection policy on its own because protection cost, fault coverage,
+and timing constraints depend on the target design.

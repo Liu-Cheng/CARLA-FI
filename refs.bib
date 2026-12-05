@@ -1,36 +1,152 @@
-@inproceedings{2018Kayotee,
-  title={Kayotee: A Fault Injection-based System to Assess the Safety and Reliability of Autonomous Vehicles to Faults and Errors},
-  author={ Jha, S.  and  Tsai, T.  and  Hari, Sks  and  Sullivan, M.  and  Iyer, R. K. },
-  booktitle={Third IEEE International Workshop on Automotive Reliability &amp; Test},
-  year={2018},
- abstract={Fully autonomous vehicles (AVs), i.e., AVs with autonomy level 5, are expected to dominate road transportation in the near-future and contribute trillions of dollars to the global economy. The general public, government organizations, and manufacturers all have significant concern regarding resiliency and safety standards of the autonomous driving system (ADS) of AVs . In this work, we proposed and developed (a) `Kayotee' - a fault injection-based tool to systematically inject faults into software and hardware components of the ADS to assess the safety and reliability of AVs to faults and errors, and (b) an ontology model to characterize errors and safety violations impacting reliability and safety of AVs. Kayotee is capable of characterizing fault propagation and resiliency at different levels - (a) hardware, (b) software, (c) vehicle dynamics, and (d) traffic resilience. We used Kayotee to study a proprietary ADS technology built by Nvidia corporation and are currently applying Kayotee to other open-source ADS systems.},
+@misc{drivesafety,
+  author = {{NVIDIA}},
+  title = {Autonomous Driving Safety Report},
+  howpublished = {\url{https://docs.nvidia.com/self-driving-cars/autonomous-driving-safety-report/index.html}},
+  note = {Accessed: Dec. 5, 2026}
 }
 
-@article{2019AVFI,
-  title={AVFI: Fault Injection for Autonomous Vehicles},
-  author={ Jha, S.  and  Banerjee, S. S.  and  Cyriac, J.  and  Kalbarczyk, Z. T.  and  Iyer, R. K. },
-  year={2019},
- abstract={Autonomous vehicle (AV) technology is rapidly becoming a reality on U.S. roads, offering the promise of improvements in traffic management, safety, and the comfort and efficiency of vehicular travel. With this increasing popularity and ubiquitous deployment, resilience has become a critical requirement for public acceptance and adoption. Recent studies into the resilience of AVs have shown that though the AV systems are improving over time, they have not reached human levels of automation. Prior work in this area has studied the safety and resilience of individual components of the AV system (e.g., testing of neural networks powering the perception function). However, methods for holistic end-to-end resilience assessment of AV systems are still non-existent.},
+@article{vap,
+  author = {Zishen Wan and Yu Gan and Bo Yu and Shaoshan Liu and Arijit Raychowdhury and Yuhao Zhu},
+  title = {The Vulnerability-Adaptive Protection Paradigm},
+  journal = {Communications of the ACM},
+  volume = {67}, number = {9}, pages = {66--77},
+  year = {2024}, month = sep,
+  doi = {10.1145/3647638}
 }
 
-@inproceedings{2019Design,
-  title={Design-For-Safety For Automotive IC Design: Challenges And Opportunities},
-  author={ Nardi, A.  and  Camdzic, S.  and  Armato, A.  and  Lertora, F. },
-  booktitle={2019 IEEE Custom Integrated Circuits Conference (CICC)},
-  year={2019},
+@inproceedings{simlingo,
+  author = {Katrin Renz and others},
+  title = {{SimLingo}: Vision-Only Closed-Loop Autonomous Driving with Language-Action Alignment},
+  booktitle = {Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages = {11993--12003}, year = {2025}
 }
 
-@article{2017CARLA,
-  title={CARLA: An Open Urban Driving Simulator},
-  author={ Dosovitskiy, A.  and  Ros, G.  and  Codevilla, F.  and  Lopez, A.  and  Koltun, V. },
-  year={2017},
- abstract={We introduce CARLA, an open-source simulator for autonomous driving research. CARLA has been developed from the ground up to support development, training, and validation of autonomous urban driving systems. In addition to open-source code and protocols, CARLA provides open digital assets (urban layouts, buildings, vehicles) that were created for this purpose and can be used freely. The simulation platform supports flexible specification of sensor suites and environmental conditions. We use CARLA to study the performance of three approaches to autonomous driving: a classic modular pipeline, an end-to-end model trained via imitation learning, and an end-to-end model trained via reinforcement learning. The approaches are evaluated in controlled scenarios of increasing difficulty, and their performance is examined via metrics provided by CARLA, illustrating the platform's utility for autonomous driving research. The supplementary video can be viewed at this https URL},
+@inproceedings{biases,
+  author = {Bernhard Jaeger and Kashyap Chitta and Andreas Geiger},
+  title = {Hidden Biases of End-to-End Driving Models},
+  booktitle = {Proc. IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year = {2023},
+  doi = {10.1109/ICCV51070.2023.00757}
 }
 
-@article{2019Exploring,
-  title={Exploring the Limitations of Behavior Cloning for Autonomous Driving},
-  author={ Codevilla, F.  and  Santana, E.  and AM López and  Gaidon, A. },
-  journal={IEEE},
-  year={2019},
- abstract={Driving requires reacting to a wide variety of complex environment conditions and agent behaviors. Explicitly modeling each possible scenario is unrealistic. In contrast, imitation learning can, in theory, leverage data from large fleets of human-driven cars. Behavior cloning in particular has been successfully used to learn simple visuomotor policies end-to-end, but scaling to the full spectrum of driving behaviors remains an unsolved problem. In this paper, we propose a new benchmark to experimentally investigate the scalability and limitations of behavior cloning. We show that behavior cloning leads to state-of-the-art results, including in unseen environments, executing complex lateral and longitudinal maneuvers without these reactions being explicitly programmed. However, we confirm well-known limitations (due to dataset bias and overfitting), new generalization issues (due to dynamic objects and the lack of a causal model), and training instability requiring further research before behavior cloning can graduate to real-world driving. The code of the studied behavior cloning approaches can be found at this https URL  .},
+@inproceedings{thundervolt,
+  author = {Jeff Zhang and Kartheek Rangineni and Zahra Ghodsi and Siddharth Garg},
+  title = {{ThUnderVolt}: Enabling Aggressive Voltage Underscaling and Timing Error Resilience for Energy Efficient Deep Learning Accelerators},
+  booktitle = {Proc. Design Automation Conference (DAC)},
+  year = {2018},
+  doi = {10.1145/3195970.3196129}
+}
+
+@inproceedings{lowvoltage,
+  author = {Behzad Salami and others},
+  title = {An Experimental Study of Reduced-Voltage Operation in Modern {FPGAs} for Neural Network Acceleration},
+  booktitle = {Proc. IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  year = {2020},
+  doi = {10.1109/DSN48063.2020.00032},
+  url = {https://arxiv.org/abs/2005.03451}
+}
+
+@inproceedings{acceleratorprop,
+  author = {Guanpeng Li and others},
+  title = {Understanding Error Propagation in Deep Learning Neural Network ({DNN}) Accelerators and Applications},
+  booktitle = {Proc. International Conference for High Performance Computing, Networking, Storage and Analysis (SC)},
+  year = {2017},
+  doi = {10.1145/3126908.3126964}
+}
+
+@inproceedings{diverseav,
+  author = {Saurabh Jha and others},
+  title = {Exploiting Temporal Data Diversity for Detecting Safety-critical Faults in {AV} Compute Systems},
+  booktitle = {Proc. IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  pages = {88--100}, year = {2022},
+  doi = {10.1109/DSN53405.2022.00021}
+}
+
+@inproceedings{ivmod,
+  author = {S. Qutub and F. Geissler and Y. Peng and R. Gr{\"a}fe and M. Paulitsch and G. Hinz and A. Knoll},
+  title = {Hardware Faults That Matter: Understanding and Estimating the Safety Impact of Hardware Faults on Object Detection {DNNs}},
+  booktitle = {Computer Safety, Reliability, and Security (SAFECOMP)},
+  pages = {298--318}, year = {2022},
+  doi = {10.1007/978-3-031-14835-4_20}
+}
+
+@misc{kayotee,
+  author = {S. Jha and T. Tsai and S. Hari and M. Sullivan and Z. Kalbarczyk and S. W. Keckler and R. K. Iyer},
+  title = {Kayotee: A Fault Injection-based System to Assess the Safety and Reliability of Autonomous Vehicles to Faults and Errors},
+  howpublished = {arXiv:1907.01024}, year = {2019},
+  doi = {10.48550/arXiv.1907.01024}
+}
+
+@inproceedings{drivefi,
+  author = {S. Jha and S. S. Banerjee and T. Tsai and S. K. S. Hari and M. B. Sullivan and Z. T. Kalbarczyk and S. W. Keckler and R. K. Iyer},
+  title = {{ML}-Based Fault Injection for Autonomous Vehicles: A Case for Bayesian Fault Injection},
+  booktitle = {Proc. IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  pages = {112--124}, year = {2019},
+  doi = {10.1109/DSN.2019.00025}
+}
+
+@inproceedings{tgfi,
+  author = {A. Schmedding and P. Schowitz and X. Zhou and Y. Lu and L. Yang and H. Alemzadeh and E. Smirni},
+  title = {Strategic Resilience Evaluation of Neural Networks within Autonomous Vehicle Software},
+  booktitle = {Computer Safety, Reliability, and Security (SAFECOMP)},
+  pages = {33--48}, year = {2024},
+  doi = {10.1007/978-3-031-68606-1_3}
+}
+
+@article{tiara,
+  author = {S. Hegde and D. Selvaraj and J. E. {Rodriguez Condia} and N. Amati and C. Chiasserini and F. Deflorio and M. {Sonza Reorda}},
+  title = {Early Reliability Assessment of {AI}-based Automotive Systems},
+  journal = {ACM Transactions on Internet of Things},
+  volume = {7}, number = {3},
+  year = {2026}, month = apr,
+  note = {Art. no. 25},
+  doi = {10.1145/3758327}
+}
+
+@inproceedings{carlasim,
+  author = {Alexey Dosovitskiy and German Ros and Felipe Codevilla and Antonio Lopez and Vladlen Koltun},
+  title = {{CARLA}: An Open Urban Driving Simulator},
+  booktitle = {Proc. Conference on Robot Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {78}, pages = {1--16}, year = {2017},
+  url = {https://proceedings.mlr.press/v78/dosovitskiy17a.html}
+}
+
+@inproceedings{bench2drive,
+  author = {X. Jia and Z. Yang and Q. Li and Z. Zhang and J. Yan},
+  title = {{Bench2Drive}: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {37}, pages = {819--844}, year = {2024}
+}
+
+@article{mrfi,
+  author = {H. Huang and C. Liu and X. Xue and B. Liu and H. Li and X. Li},
+  title = {{MRFI}: An Open-Source Multiresolution Fault Injection Framework for Neural Network Processing},
+  journal = {IEEE Transactions on Very Large Scale Integration (VLSI) Systems},
+  volume = {32}, number = {7}, pages = {1325--1335},
+  year = {2024}, month = jul,
+  doi = {10.1109/TVLSI.2024.3384404}
+}
+
+@techreport{ssam,
+  author = {{Federal Highway Administration}},
+  title = {Surrogate Safety Assessment Model and Validation: Final Report},
+  institution = {U.S. Department of Transportation},
+  number = {FHWA-HRT-08-051},
+  year = {2008}
+}
+
+@misc{leaderboard,
+  author = {{CARLA}},
+  title = {Evaluation Criteria for the Leaderboard 2.0},
+  howpublished = {\url{https://leaderboard.carla.org/evaluation_v2_0/}},
+  note = {Accessed: Dec. 5, 2026}
+}
+
+@inproceedings{designforsafety,
+  author = {A. Nardi and S. Camdzic and A. Armato and F. Lertora},
+  title = {Design-For-Safety for Automotive {IC} Design: Challenges and Opportunities},
+  booktitle = {Proc. IEEE Custom Integrated Circuits Conference (CICC)},
+  pages = {1--8}, year = {2019},
+  doi = {10.1109/CICC.2019.8780332}
 }

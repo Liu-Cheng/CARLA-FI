@@ -1,0 +1,26 @@
+\begin{figure*}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\newcommand{\archbox}[5]{\put(#1,#2){\colorbox{#4}{\parbox[c][28pt][c]{#3pt}{\centering\small #5}}}}
+\begin{picture}(486,170)
+\archbox{2}{83}{92}{blue!10}{\textbf{CARLA world}\\ Sensors and vehicle}
+\archbox{123}{83}{98}{black!7}{\textbf{Agent adapter}\\ Inference hook and logging}
+\archbox{248}{83}{93}{cyan!12}{\textbf{Driving model}\\ Path and speed output}
+\archbox{372}{83}{101}{cyan!12}{\textbf{Original controller}\\ Applied vehicle control}
+\archbox{229}{133}{131}{orange!20}{\textbf{MRFI}\\ Tensor bit perturbation}
+\archbox{90}{0}{306}{black!7}{\textbf{CARLA-FI outcome analysis}\\ Aligned traces, hazard predicates, and paired risk estimates}
+\put(102,85){\vector(1,0){18}}
+\put(229,85){\vector(1,0){18}}
+\put(349,85){\vector(1,0){21}}
+\put(299,116){\vector(0,-1){14}}
+\put(423,66){\line(0,-1){12}}
+\put(49,54){\line(1,0){374}}
+\put(49,54){\vector(0,1){12}}
+\put(166,42){\makebox(150,9){\scriptsize Control advances the simulated world}}
+\put(242,39){\vector(0,-1){20}}
+\end{picture}
+\caption{CARLA-FI architecture. MRFI models numerical error effects at the
+inference boundary. The original agent produces vehicle controls, CARLA
+supplies observations and state, and outcome analysis scores recorded runs.}
+\label{fig:arch}
+\end{figure*}
