@@ -1,0 +1,9 @@
+WARN `--no-project` was provided, but no project was found
+[dblp] Error on query 'neural network accelerator fault tolerance': Expecting value: line 1 column 1 (char 0)
+[dblp] Error on query 'autonomous driving hardware fault tolerance': Expecting value: line 1 column 1 (char 0)
+[open_alex] Error on query 'neural network accelerator fault tolerance': 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search.semantic=neural+network+accelerator+fault+tolerance&filter=publication_year%3A2016-2026&sort=relevance_score%3Adesc&page=1&per-page=5
+[open_alex] Error on query 'autonomous driving hardware fault tolerance': 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search.semantic=autonomous+driving+hardware+fault+tolerance&filter=publication_year%3A2016-2026&sort=relevance_score%3Adesc&page=1&per-page=5
+[semantic_scholar] Error on query 'neural network accelerator fault tolerance': 429 Client Error:  for url: https://api.semanticscholar.org/graph/v1/paper/search?query=neural+network+accelerator+fault+tolerance&offset=0&limit=5&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2CexternalIds&year=2016-2026
+[semantic_scholar] Error on query 'autonomous driving hardware fault tolerance': 429 Client Error:  for url: https://api.semanticscholar.org/graph/v1/paper/search?query=autonomous+driving+hardware+fault+tolerance&offset=0&limit=5&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2CexternalIds&year=2016-2026
+{"arxiv": 10, "dblp": 0, "open_alex": 0, "openreview": 0, "semantic_scholar": 0, "crossref": 10}
+Unfiltered records saved to research/search-results.json

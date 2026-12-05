@@ -1,0 +1,343 @@
+{
+  "arxiv": [
+    {
+      "title": "A Tutorial about Random Neural Networks in Supervised Learning",
+      "authors": [
+        "Sebastián Basterrech",
+        "Gerardo Rubino"
+      ],
+      "year": 2016,
+      "abstract": "Random Neural Networks (RNNs) are a class of Neural Networks (NNs) that can also be seen as a specific type of queuing network. They have been successfully used in several domains during the last 25 years, as queuing networks to analyze the performance of resource sharing in many engineering areas, as learning tools and in combinatorial optimization, where they are seen as neural systems, and also as models of neurological aspects of living beings. In this article we focus on their learning capabilities, and more specifically, we present a practical guide for using the RNN to solve supervised learning problems. We give a general description of these models using almost indistinctly the terminology of Queuing Theory and the neural one. We present the standard learning procedures used by RNNs, adapted from similar well-established improvements in the standard NN field. We describe in particular a set of learning algorithms covering techniques based on the use of first order and, then, of second order derivatives. We also discuss some issues related to these objects and present new perspectives about their use in supervised learning problems. The tutorial describes their most relevant applications, and also provides a large bibliography.",
+      "url": "http://arxiv.org/abs/1609.04846v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2016-09-15",
+      "source": "arxiv",
+      "doi": "10.14311/NNW.2015.25.024",
+      "arxiv_id": "1609.04846"
+    },
+    {
+      "title": "Scheduling and Checkpointing optimization algorithm for Byzantine fault tolerance in Cloud Clusters",
+      "authors": [
+        "Sathya Chinnathambi",
+        "Agilan Santhanam"
+      ],
+      "year": 2018,
+      "abstract": "Among those faults Byzantine faults offers serious challenge to fault tolerance mechanism, because it often go undetected at the initial stage and it can easily propagate to other VMs before a detection is made. Consequently some of the mission critical application such as air traffic control, online baking etc still staying away from the cloud for such reasons. However if a Byzantine faults is not detected and tolerated at initial stage then applications such as big data analytics can go completely wrong in spite of hours of computations performed by the entire cloud. Therefore in the previous work a fool-proof Byzantine fault detection has been proposed, as a continuation this work designs a scheduling algorithm (WSSS) and checkpoint optimization algorithm (TCC) to tolerate and eliminate the Byzantine faults before it makes any impact. The WSSS algorithm keeps track of server performance which is part of Virtual Clusters to help allocate best performing server to mission critical application. WSSS therefore ranks the servers based on a counter which monitors every Virtual Nodes (VN) for time and performance failures. The TCC algorithm works to generalize the possible Byzantine error prone region through monitoring delay variation to start new VNs with previous checkpointing. Moreover it can stretch the state interval for performing and error free VNs in an effect to minimize the space, time and cost overheads caused by checkpointing. The analysis is performed with plotting state transition and CloudSim based simulation. The result shows TCC reduces fault tolerance overhead exponentially and the WSSS allots virtual resources effectively",
+      "url": "http://arxiv.org/abs/1802.00951v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-02-03",
+      "source": "arxiv",
+      "doi": null,
+      "arxiv_id": "1802.00951"
+    },
+    {
+      "title": "Low-Overhead Transversal Fault Tolerance for Universal Quantum Computation",
+      "authors": [
+        "Hengyun Zhou",
+        "Chen Zhao",
+        "Madelyn Cain",
+        "Dolev Bluvstein",
+        "Nishad Maskara",
+        "Casey Duckering",
+        "Hong-Ye Hu",
+        "Sheng-Tao Wang",
+        "Aleksander Kubica",
+        "Mikhail D. Lukin"
+      ],
+      "year": 2024,
+      "abstract": "Fast, reliable logical operations are essential for realizing useful quantum computers. By redundantly encoding logical qubits into many physical qubits and using syndrome measurements to detect and correct errors, one can achieve low logical error rates. However, for many practical quantum error correcting (QEC) codes such as the surface code, due to syndrome measurement errors, standard constructions require multiple extraction rounds -- on the order of the code distance $d$ -- for fault-tolerant computation, particularly considering fault-tolerant state preparation. Here, we show that logical operations can be performed fault-tolerantly with only a constant number of extraction rounds for a broad class of QEC codes, including the surface code with magic state inputs and feed-forward, to achieve ``transversal algorithmic fault tolerance\". Through the combination of transversal operations and novel strategies for correlated decoding, despite only having access to partial syndrome information, we prove that the deviation from the ideal logical measurement distribution can be made exponentially small in the distance, even if the instantaneous quantum state cannot be made close to a logical codeword due to measurement errors. We supplement this proof with circuit-level simulations in a range of relevant settings, demonstrating the fault tolerance and competitive performance of our approach. Our work sheds new light on the theory of quantum fault tolerance and has the potential to reduce the space-time cost of practical fault-tolerant quantum computation by over an order of magnitude.",
+      "url": "http://arxiv.org/abs/2406.17653v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2024-06-25",
+      "source": "arxiv",
+      "doi": "10.1038/s41586-025-09543-5",
+      "arxiv_id": "2406.17653"
+    },
+    {
+      "title": "The CEPC input for the European Strategy for Particle Physics - Accelerator",
+      "authors": [
+        "The CEPC Accelerator Study Group"
+      ],
+      "year": 2019,
+      "abstract": "In this manuscript, we provide a summary of accelerator design and the key challenges of the CEPC accelerator, both of which are laid out in detail in the Conceptual Design Report (CDR) released in November 2018. We also outline future directions and challenges. In the Addendum, we briefly describe the planning and the international organization of the CEPC. The next step for the CEPC team is to perform detailed technical design studies. Effective international collaboration would be crucial at this stage. This submission for consideration by the ESPP is part of our dedicated effort in seeking international collaboration and support.",
+      "url": "http://arxiv.org/abs/1901.03169v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2019-01-10",
+      "source": "arxiv",
+      "doi": null,
+      "arxiv_id": "1901.03169"
+    },
+    {
+      "title": "Fault-tolerant gates via homological product codes",
+      "authors": [
+        "Tomas Jochym-O'Connor"
+      ],
+      "year": 2018,
+      "abstract": "A method for the implementation of a universal set of fault-tolerant logical gates is presented using homological product codes. In particular, it is shown that one can fault-tolerantly map between different encoded representations of a given logical state, enabling the application of different classes of transversal gates belonging to the underlying quantum codes. This allows for the circumvention of no-go results pertaining to universal sets of transversal gates and provides a general scheme for fault-tolerant computation while keeping the stabilizer generators of the code sparse.",
+      "url": "http://arxiv.org/abs/1807.09783v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-07-25",
+      "source": "arxiv",
+      "doi": "10.22331/q-2019-02-04-120",
+      "arxiv_id": "1807.09783"
+    },
+    {
+      "title": "Scheduling and Checkpointing optimization algorithm for Byzantine fault tolerance in Cloud Clusters",
+      "authors": [
+        "Sathya Chinnathambi",
+        "Agilan Santhanam"
+      ],
+      "year": 2018,
+      "abstract": "Among those faults Byzantine faults offers serious challenge to fault tolerance mechanism, because it often go undetected at the initial stage and it can easily propagate to other VMs before a detection is made. Consequently some of the mission critical application such as air traffic control, online baking etc still staying away from the cloud for such reasons. However if a Byzantine faults is not detected and tolerated at initial stage then applications such as big data analytics can go completely wrong in spite of hours of computations performed by the entire cloud. Therefore in the previous work a fool-proof Byzantine fault detection has been proposed, as a continuation this work designs a scheduling algorithm (WSSS) and checkpoint optimization algorithm (TCC) to tolerate and eliminate the Byzantine faults before it makes any impact. The WSSS algorithm keeps track of server performance which is part of Virtual Clusters to help allocate best performing server to mission critical application. WSSS therefore ranks the servers based on a counter which monitors every Virtual Nodes (VN) for time and performance failures. The TCC algorithm works to generalize the possible Byzantine error prone region through monitoring delay variation to start new VNs with previous checkpointing. Moreover it can stretch the state interval for performing and error free VNs in an effect to minimize the space, time and cost overheads caused by checkpointing. The analysis is performed with plotting state transition and CloudSim based simulation. The result shows TCC reduces fault tolerance overhead exponentially and the WSSS allots virtual resources effectively",
+      "url": "http://arxiv.org/abs/1802.00951v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-02-03",
+      "source": "arxiv",
+      "doi": null,
+      "arxiv_id": "1802.00951"
+    },
+    {
+      "title": "Low-Overhead Transversal Fault Tolerance for Universal Quantum Computation",
+      "authors": [
+        "Hengyun Zhou",
+        "Chen Zhao",
+        "Madelyn Cain",
+        "Dolev Bluvstein",
+        "Nishad Maskara",
+        "Casey Duckering",
+        "Hong-Ye Hu",
+        "Sheng-Tao Wang",
+        "Aleksander Kubica",
+        "Mikhail D. Lukin"
+      ],
+      "year": 2024,
+      "abstract": "Fast, reliable logical operations are essential for realizing useful quantum computers. By redundantly encoding logical qubits into many physical qubits and using syndrome measurements to detect and correct errors, one can achieve low logical error rates. However, for many practical quantum error correcting (QEC) codes such as the surface code, due to syndrome measurement errors, standard constructions require multiple extraction rounds -- on the order of the code distance $d$ -- for fault-tolerant computation, particularly considering fault-tolerant state preparation. Here, we show that logical operations can be performed fault-tolerantly with only a constant number of extraction rounds for a broad class of QEC codes, including the surface code with magic state inputs and feed-forward, to achieve ``transversal algorithmic fault tolerance\". Through the combination of transversal operations and novel strategies for correlated decoding, despite only having access to partial syndrome information, we prove that the deviation from the ideal logical measurement distribution can be made exponentially small in the distance, even if the instantaneous quantum state cannot be made close to a logical codeword due to measurement errors. We supplement this proof with circuit-level simulations in a range of relevant settings, demonstrating the fault tolerance and competitive performance of our approach. Our work sheds new light on the theory of quantum fault tolerance and has the potential to reduce the space-time cost of practical fault-tolerant quantum computation by over an order of magnitude.",
+      "url": "http://arxiv.org/abs/2406.17653v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2024-06-25",
+      "source": "arxiv",
+      "doi": "10.1038/s41586-025-09543-5",
+      "arxiv_id": "2406.17653"
+    },
+    {
+      "title": "Decentralized Validation for Non-malicious Arbitrary Fault Tolerance in Paxos",
+      "authors": [
+        "Rodrigo R. Barbieri",
+        "Enrique S. dos Santos",
+        "Gustavo M. D. Vieira"
+      ],
+      "year": 2020,
+      "abstract": "Fault-tolerant distributed systems offer high reliability because even if faults in their components occur, they do not exhibit erroneous behavior. Depending on the fault model adopted, hardware and software errors that do not result in a process crashing are usually not tolerated. To tolerate these rather common failures the usual solution is to adopt a stronger fault model, such as the arbitrary or Byzantine fault model. Algorithms created for this fault model, however, are considerably more complex and require more system resources than the ones developed for less strict fault models. One approach to reach a middle ground is the non-malicious arbitrary fault model. This model assumes it is possible to detect and filter faults with a given probability, if these faults are not created with malicious intent, allowing the isolation and mapping of these faults to benign faults. In this paper we describe how we incremented an implementation of active replication in the non-malicious fault model with a basic type of distributed validation, where a deviation from the expected algorithm behavior will make a process crash. We experimentally evaluate this implementation using a fault injection framework showing that it is feasible to extend the concept of non-malicious failures beyond hardware failures.",
+      "url": "http://arxiv.org/abs/2002.07509v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2020-02-18",
+      "source": "arxiv",
+      "doi": "10.5753/wtf.2019.7713",
+      "arxiv_id": "2002.07509"
+    },
+    {
+      "title": "Control Strategies for Autonomous Vehicles",
+      "authors": [
+        "Chinmay Vilas Samak",
+        "Tanmay Vilas Samak",
+        "Sivanathan Kandhasamy"
+      ],
+      "year": 2020,
+      "abstract": "This chapter focuses on the self-driving technology from a control perspective and investigates the control strategies used in autonomous vehicles and advanced driver-assistance systems from both theoretical and practical viewpoints. First, we introduce the self-driving technology as a whole, including perception, planning and control techniques required for accomplishing the challenging task of autonomous driving. We then dwell upon each of these operations to explain their role in the autonomous system architecture, with a prime focus on control strategies. The core portion of this chapter commences with detailed mathematical modeling of autonomous vehicles followed by a comprehensive discussion on control strategies. The chapter covers longitudinal as well as lateral control strategies for autonomous vehicles with coupled and de-coupled control schemes. We as well discuss some of the machine learning techniques applied to autonomous vehicle control task. Finally, we briefly summarize some of the research works that our team has carried out at the Autonomous Systems Lab and conclude the chapter with a few thoughtful remarks.",
+      "url": "http://arxiv.org/abs/2011.08729v3",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2020-11-17",
+      "source": "arxiv",
+      "doi": "10.1201/9781003048381",
+      "arxiv_id": "2011.08729"
+    },
+    {
+      "title": "Fault-tolerant gates via homological product codes",
+      "authors": [
+        "Tomas Jochym-O'Connor"
+      ],
+      "year": 2018,
+      "abstract": "A method for the implementation of a universal set of fault-tolerant logical gates is presented using homological product codes. In particular, it is shown that one can fault-tolerantly map between different encoded representations of a given logical state, enabling the application of different classes of transversal gates belonging to the underlying quantum codes. This allows for the circumvention of no-go results pertaining to universal sets of transversal gates and provides a general scheme for fault-tolerant computation while keeping the stabilizer generators of the code sparse.",
+      "url": "http://arxiv.org/abs/1807.09783v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-07-25",
+      "source": "arxiv",
+      "doi": "10.22331/q-2019-02-04-120",
+      "arxiv_id": "1807.09783"
+    }
+  ],
+  "dblp": [],
+  "open_alex": [],
+  "openreview": [],
+  "semantic_scholar": [],
+  "crossref": [
+    {
+      "title": "Lightweight Convolutional Neural Network Hardware Accelerator with Low Multiply–Accumulate Complexity for Motor Fault Diagnosis",
+      "authors": [
+        "Yu Zhang",
+        "Peng Wang"
+      ],
+      "year": null,
+      "abstract": "<jats:p>Electric motor systems are prone to faults, making fault diagnosis essential. Deep learning methods achieve high accuracy but have high computational complexity, limiting deployment on resource-constrained platforms. To address this issue, a lightweight Convolutional Neural Network (CNN) is proposed, where Multiply--Accumulate (MAc) operations are significantly reduced. The model is validated on both measured and public datasets and implemented on FPGA. Experimental results show that, compared with existing approaches, on the measured dataset, model parameters are reduced from 52.8K to 12.1K, corresponding to a 77.1% reduction, and MAC operations from 3.94M MAc to 0.254M MAc, corresponding to a 93.5% reduction. The FPGA implementation uses 2464 Look-Up Tables (LUTs) with a power consumption of 3.368W and an inference latency of 7.026ms. Compared with a CPU-based solution, latency is reduced by 58.7%, achieving faster diagnosis with improved energy and resource efficiency.</jats:p>",
+      "url": "https://doi.org/10.22541/authorea.15003411/v1",
+      "venue": "",
+      "citation_count": 0,
+      "publication_date": null,
+      "source": "crossref",
+      "doi": "10.22541/authorea.15003411/v1",
+      "arxiv_id": null
+    },
+    {
+      "title": "An Approximate Fault-Tolerance Design for a Convolutional Neural Network Accelerator",
+      "authors": [
+        "Wenda Wei",
+        "Chenyang Wang",
+        "Xinyang Zheng",
+        "Hengshan Yue"
+      ],
+      "year": 2023,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/mitp.2023.3264849",
+      "venue": "IT Professional",
+      "citation_count": 11,
+      "publication_date": "2023-07",
+      "source": "crossref",
+      "doi": "10.1109/mitp.2023.3264849",
+      "arxiv_id": null
+    },
+    {
+      "title": "Fault-free: A Fault-resilient Deep Neural Network Accelerator based on Realistic ReRAM Devices",
+      "authors": [
+        "Hyein Shin",
+        "Myeonggu Kang",
+        "Lee-Sup Kim"
+      ],
+      "year": 2021,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/dac18074.2021.9586286",
+      "venue": "2021 58th ACM/IEEE Design Automation Conference (DAC)",
+      "citation_count": 17,
+      "publication_date": "2021-12-05",
+      "source": "crossref",
+      "doi": "10.1109/dac18074.2021.9586286",
+      "arxiv_id": null
+    },
+    {
+      "title": "Performance Optimization Technology of Fault Tolerance Mechanism in Distributed System Based on Neural Network",
+      "authors": [],
+      "year": 2022,
+      "abstract": "",
+      "url": "https://doi.org/10.38007/dps.2022.030208",
+      "venue": "Distributed Processing System",
+      "citation_count": 0,
+      "publication_date": "2022-06-16",
+      "source": "crossref",
+      "doi": "10.38007/dps.2022.030208",
+      "arxiv_id": null
+    },
+    {
+      "title": "Artificial neural network: Framework for fault tolerance and future",
+      "authors": [
+        "Farhana Kausar",
+        "P. Aishwarya"
+      ],
+      "year": 2016,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/iceeot.2016.7754760",
+      "venue": "2016 International Conference on Electrical, Electronics, and Optimization Techniques (ICEEOT)",
+      "citation_count": 7,
+      "publication_date": "2016-03",
+      "source": "crossref",
+      "doi": "10.1109/iceeot.2016.7754760",
+      "arxiv_id": null
+    },
+    {
+      "title": "Hardware Platform for Autonomous Driving",
+      "authors": [
+        "Yu Huang",
+        "Zijiang Yang"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1007/978-981-95-3725-9_3",
+      "venue": "Autonomous Driving Handbook",
+      "citation_count": 0,
+      "publication_date": "2026",
+      "source": "crossref",
+      "doi": "10.1007/978-981-95-3725-9_3",
+      "arxiv_id": null
+    },
+    {
+      "title": "Hardware Fault Tolerance",
+      "authors": [
+        "Israel Koren",
+        "C. Mani Krishna"
+      ],
+      "year": 2021,
+      "abstract": "",
+      "url": "https://doi.org/10.1016/b978-0-12-818105-8.00012-7",
+      "venue": "Fault-Tolerant Systems",
+      "citation_count": 1,
+      "publication_date": "2021",
+      "source": "crossref",
+      "doi": "10.1016/b978-0-12-818105-8.00012-7",
+      "arxiv_id": null
+    },
+    {
+      "title": "COMPUTER-AIDED DESIGN OF FAULT-TOLERANT HARDWARE ARCHITECTURES FOR AUTONOMOUS DRIVING SYSTEMS",
+      "authors": [
+        "Tim Maurice Julitz",
+        "Antoine Tordeux",
+        "Manuel Lower"
+      ],
+      "year": 2023,
+      "abstract": "<jats:title>Abstract</jats:title><jats:p>Fault-tolerant hardware architectures for autonomous vehicles can be implemented through redundancy, diversity, separation, self-diagnosis, and reconfiguration. These approaches can be coupled with majority redundancy through M-out-of-N independent system architectures. The development of fault- tolerant systems is of central importance in the launch of autonomous driving systems from level 4. The increasing complexity of electrical and electronic systems is challenging for the design of safety-critical systems. This work aims to develop a method to manage this complexity in product development and to use it to compare different types of architectures. The basis is a system consisting of sensors and microcontrollers. The reliability of all possible MooN configurations of the system is calculated automatically by numerically solving the master equation of the corresponding Markov chain. Subsequently, a software-based fault tree analysis enables more detailed modeling of the component structure. The results show that four-line architectures can provide suitable results and that the development effort for 2-ECU systems is higher than for 1-ECU systems with respect to the ISO 26262 target values.</jats:p>",
+      "url": "https://doi.org/10.1017/pds.2023.105",
+      "venue": "Proceedings of the Design Society",
+      "citation_count": 8,
+      "publication_date": "2023-07",
+      "source": "crossref",
+      "doi": "10.1017/pds.2023.105",
+      "arxiv_id": null
+    },
+    {
+      "title": "Hardware Platform",
+      "authors": [],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1002/9781394340828.ch04",
+      "venue": "Autonomous Driving",
+      "citation_count": 0,
+      "publication_date": "2026-09-26",
+      "source": "crossref",
+      "doi": "10.1002/9781394340828.ch04",
+      "arxiv_id": null
+    },
+    {
+      "title": "Hardware Platforms",
+      "authors": [
+        "Weisong Shi",
+        "Liangkai Liu"
+      ],
+      "year": 2021,
+      "abstract": "",
+      "url": "https://doi.org/10.1007/978-3-030-81564-6_7",
+      "venue": "Computing Systems for Autonomous Driving",
+      "citation_count": 0,
+      "publication_date": "2021",
+      "source": "crossref",
+      "doi": "10.1007/978-3-030-81564-6_7",
+      "arxiv_id": null
+    }
+  ]
+}

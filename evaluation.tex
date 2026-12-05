@@ -116,15 +116,15 @@ distribution is available, we use it to reweight the closed-loop trials
 and report uncertainty in the resulting risk estimates. Until then, the
 primary estimates use only the declared software fault distribution.
 
-For each error class we compare two rankings: one based on open-loop
-prediction deviation and one based on paired closed-loop hazard risk. The
+For each error class we compare a ranking based on open-loop prediction
+deviation with one based on paired closed-loop hazard risk. The
 open-loop evaluation uses observations and model state from unperturbed
 rollouts. Ranking is fitted on a development route set and compared on
 held-out routes. Rank correlation and overlap at a fixed protection
 budget characterize agreement. We also report the excess hazard incidence
 associated with the fault classes prioritized by each ranking. An
 idealized protection comparison may remove the selected class from the
-observed fault effects; real deployment benefits depend on detection
+observed fault effects. Real deployment benefits depend on detection
 coverage, timing, and costs of the protection mechanism.
 
 \begin{table}[t]

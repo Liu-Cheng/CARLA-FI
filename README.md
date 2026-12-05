@@ -10,6 +10,8 @@ Author: Cheng Liu, North China Electric Power University (liucheng@ncepu.edu.cn)
 
 The evaluation section describes planned experiments. Result cells and plot panels are intentionally blank; the manuscript does not report completed measurements. `CARLA-FI.pdf` is the compiled review copy.
 
+The related-work source checks, evaluation boundaries, and search limitations are recorded in [research/related-work-evidence.md](research/related-work-evidence.md). The two subsections cover fault tolerance in AI accelerators and models, followed by fault tolerance and resilience assessment in autonomous driving systems.
+
 ## Build
 
 With Tectonic:

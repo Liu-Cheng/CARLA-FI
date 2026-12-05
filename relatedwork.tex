@@ -1,7 +1,120 @@
-\section{Background and Related Work}
-Taylor-guided fault injection (TGFI) selects important neural network weights
-to uncover hazardous fault outcomes in CARLA~\cite{tgfi}. DiverseAV uses
-temporal data diversity to detect computation errors~\cite{diverseav}. TIARA
-combines model-level screening with vehicle-level evaluation~\cite{tiara}.
-We study paired estimates of hazard incidence under a declared sampling
-distribution and use intermediate observations to examine masking and recovery.
+\section{Related Work}
+\subsection{Fault Tolerance in AI Accelerators and Models}
+Fault-tolerant AI execution draws on hardware protection and the structure
+of neural-network computations. Error-correcting codes and redundant
+execution protect storage and computation, with costs that depend on the
+required coverage~\cite{designforsafety}. Li et al. examine how accelerator
+data representation and reuse influence error propagation, and evaluate
+software symptom-based detection and selective hardware latch
+hardening~\cite{acceleratorprop}.
+Functional error correction instead selects weight bits for protection
+according to their effect on inference performance~\cite{functionalecc}.
+ThUnderVolt couples timing-error detection and recovery with voltage
+underscaling to improve energy efficiency while limiting inference
+degradation~\cite{thundervolt}. These approaches use knowledge of the
+workload to target protection rather than applying the same redundancy
+to every resource.
+
+Algorithm-based fault tolerance exploits mathematical relationships among
+operations to check their results. FT-CNN develops checksum schemes for
+convolution implementations and evaluates detection, correction, and
+execution overhead on classification and object-detection
+networks~\cite{ftcnn}. SAVE addresses GPU memory bit flips through
+selective use of reliable memory, asynchronous verification, and
+re-execution from a faulty layer, with experiments spanning vision,
+robotics, and decision-making models~\cite{save}.
+Such methods provide protection at defined computation boundaries.
+Their coverage and recovery costs depend on the supported operations,
+fault patterns, and checking mechanism.
+
+Other approaches modify model behavior to suppress corrupted values.
+Ranger bounds outputs of selected network layers and evaluates resilience
+using classification results and steering-output deviations in driving
+networks~\cite{ranger}. Fault-aware pruning and retraining can recover
+accuracy for an accelerator with known permanent processing-element
+faults~\cite{fap}. This adaptation depends on the identified fault pattern,
+which differs from an unpredictable transient error during inference.
+For language models, FlipGuard combines exponent-bit protection with
+self-correction fine-tuning under injected bit flips~\cite{flipguard}.
+Its evaluation uses language-task accuracy, F1, and perplexity.
+These methods demonstrate several ways to preserve useful model behavior
+without requiring every internal value to remain unchanged.
+
+Protection coverage, execution overhead, and model performance are
+necessary measures of these designs. They do not by themselves establish
+the consequences of residual errors in a driving task. Even a
+steering-output error criterion evaluates only one point in the path
+from computation to vehicle motion. Tools such as MRFI provide
+configurable numerical error models~\cite{mrfi}, but application-level
+assessment additionally requires the controller, vehicle dynamics, and
+traffic context in which those errors take effect.
+
+\subsection{Fault Tolerance in Autonomous Driving Systems}
+Driving systems can detect or contain errors beyond an individual
+inference. DiverseAV exploits the temporal similarity of neighboring
+sensor frames and the diversity of their underlying data to compare
+control outputs from two executions of an autonomous-driving
+stack~\cite{diverseav}. Its evaluation includes computation faults in
+a CARLA driving agent. The vulnerability-adaptive protection paradigm
+uses differences in component sensitivity to allocate software detection
+and hardware protection across autonomous-system stacks~\cite{vap}.
+Its Autoware study examines propagation to the final software output,
+while its drone evaluation also considers mission failure.
+These studies explicitly use system-level behavior to guide protection.
+
+Safety architectures also act on observable behavior and provide a
+fallback when normal operation becomes unsafe. Safety Shell arbitrates
+among heterogeneous driving channels using their safety assessments
+and evaluates collisions and availability in CARLA~\cite{safetyshell}.
+Perception Simplex uses a verifiable obstacle-detection path to identify
+specified perception failures and initiate corrective actions under its
+stated sensing and operating assumptions~\cite{perceptionsimplex}.
+HALO monitors software health, data plausibility, and vehicle behavior
+in autonomous racing, with responses including localization fallback
+and controlled stopping~\cite{halo}. Timing diversity addresses a
+different failure mode by using redundant executions and recovery
+windows to tolerate missed computation deadlines~\cite{timingdiversity}.
+The protection provided by these mechanisms depends on what their
+monitors can observe and whether intervention remains possible.
+Their safety or availability results cannot automatically be extended
+to arbitrary accelerator bit flips.
+
+Fault injection supplies evidence for assessing system resilience.
+Kayotee organizes observations of fault propagation across computation,
+software, vehicle dynamics, and traffic interactions~\cite{kayotee}.
+DriveFI uses Bayesian search to identify critical fault and scenario
+combinations and compares this search with random campaigns~\cite{drivefi}.
+Piazzesi et al. replace selected activation or weight values in a
+Learning by Cheating agent and measure route completion, collisions,
+and red-light violations in CARLA~\cite{piazzesi}.
+These studies establish direct precedents for relating computational
+perturbations to driving consequences.
+
+More recent studies connect model vulnerability with vehicle-level
+evaluation. TGFI uses Taylor-based weight sensitivity to guide bit-flip
+selection and examines driving hazards and protection, including Ranger,
+across road and weather conditions~\cite{tgfi}. TIARA first screens
+model vulnerability and then evaluates selected perception faults in
+closed-loop vehicle simulation, measuring steering and lateral-motion
+effects across road and weather conditions~\cite{tiara}.
+It identifies the controller and vehicle dynamics as potential masking
+stages. FaultGene is a recent preprint that uses language
+models to generate fault-augmented scenarios for CARLA-based
+hardware-in-the-loop testing~\cite{faultgene}.
+System integration, scenario variation, and downstream masking are
+therefore established concerns in the literature.
+
+The remaining question for this work is how to connect the evidence used
+to assess AI hardware and models with the evidence needed to assess
+driving safety. Model accuracy and numerical output error are informative,
+but neither alone establishes whether residual errors will be suppressed,
+cause a hazard, or prevent task completion. An integrated analysis must
+follow specified error effects through inference, applied control, and
+vehicle motion while accounting for the driving conditions. Building on
+existing vehicle-level studies, CARLA-FI brings these observations into
+a common experimental protocol. Paired fault-free and injected runs
+support comparisons between model-level sensitivity and excess hazard
+risk. Fixed controller-input perturbations further probe downstream
+tolerance across conditions. The protocol tests whether model-based
+protection priorities agree with driving-risk rankings under the
+specified error and scenario distributions.

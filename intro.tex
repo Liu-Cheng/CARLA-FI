@@ -9,51 +9,47 @@ the role of AI in the decision process~\cite{biases,simlingo}.
 AI accelerators provide the computing capability needed to execute these
 workloads within the vehicle's latency and energy budgets. Their
 reliability consequently matters beyond the correctness of an isolated
-inference: an erroneous result can influence when the vehicle brakes,
+inference. An erroneous result can influence when the vehicle brakes,
 where it steers, and how it responds to other road
 users~\cite{drivesafety,vap}.
 
-Hardware protection does not make every inference fault-free. Transient
-upsets can corrupt stored values or intermediate computations, while
-low-voltage operation reduces the margins available to accommodate
-process variation and changing operating conditions. Timing failures and
-memory errors have different physical causes, but both can expose
-incorrect numerical values to a neural network~\cite{thundervolt,lowvoltage,acceleratorprop}.
-Error-correcting codes, redundant execution, and runtime checks protect
-particular resources and error classes; their coverage depends on the
-implementation~\cite{designforsafety,diverseav}. A fault may be masked before
-it changes the reported inference result, detected and reported, or propagated to an
-incorrect output without an error indication. The last case is
-\emph{silent data corruption} (SDC). SDC is especially relevant to the
-driving stack because the receiving software may continue to use a
-plausible but incorrect prediction. Whether that prediction creates a
-hazard is a further, system-level question.
+AI accelerators remain vulnerable to hardware faults that can corrupt
+neural-network execution~\cite{acceleratorprop,thundervolt,lowvoltage}.
+In autonomous driving, this is a serious concern because the affected
+computations support safety-critical decisions. Error-correcting codes,
+redundant execution, and runtime checks reduce the impact of hardware
+faults, but their protection is incomplete~\cite{designforsafety,diverseav}.
+Of particular concern is \emph{silent data corruption} (SDC), in which
+inference delivers an incorrect result without an error indication.
+The driving software may accept such a result as valid and use it to
+generate an unsafe action. An undetected computational error can thus
+have serious consequences for vehicle safety.
 
-Conventional model-level metrics do not fully answer this question.
-Prediction disagreement, classification accuracy, and numerical output
-error quantify changes in model behavior, but do not encode the
-consequences of acting on those changes. For example, confusing a red
-traffic signal with a green one and making the reverse mistake each
-count as one classification error, although they can trigger different
-driving responses. For an end-to-end policy, a trajectory deviation of a
-given magnitude may remain within an empty lane or move the vehicle
-toward a nearby road user, depending on its direction and the surrounding
-scene. Safety-aware perception metrics capture some of this asymmetry
-within a fixed observation~\cite{ivmod}. Accelerator reliability
-assessment must additionally establish how a corrupted prediction
-changes the subsequent driving task before such metrics can inform
-protection priorities.
+Traditional model-level reliability analysis often characterizes fault
+effects through prediction accuracy, output disagreement, or average
+numerical error~\cite{acceleratorprop}. These aggregate metrics can obscure
+errors at a small number of safety-critical moments. Unchanged or only
+slightly reduced prediction accuracy therefore does not necessarily imply
+low driving risk. A missed pedestrian at the instant braking is required
+may have little effect on dataset-level accuracy but can lead to a
+collision. Conversely, errors on less consequential observations may
+lower accuracy without causing a hazardous maneuver. Model-level error
+metrics and driving safety can therefore diverge, motivating
+safety-aware assessment~\cite{ivmod}. Evaluating AI accelerator reliability
+for autonomous driving requires measuring how hardware-induced errors
+affect hazard incidence and task outcomes, in addition to their effects
+on model-level scores.
 
 The inference model is one component of that task. Its output passes
 through planning or control logic, becomes an applied steering or
 longitudinal command, and changes the vehicle's state. The changed state
 then determines the next observation. Controller behavior and subsequent
-predictions can attenuate an error or enable recovery; conversely, a brief
-error can consume a safety margin that later correct predictions cannot
+predictions can attenuate an error or enable recovery. A brief error can
+also consume a safety margin that later correct predictions cannot
 restore. Driving conditions affect both parts of this process. Reduced
 visibility can change the model's response to a fault, while road geometry,
 headway, and traffic interactions determine how much deviation the vehicle
-can tolerate. These effects need to be measured separately: a higher
+can tolerate. These effects need to be measured separately. A higher
 hazard rate in adverse conditions does not, by itself, show greater
 computational vulnerability. Nor does safe recovery in selected trials
 justify weakening the required safety objective.
@@ -65,14 +61,14 @@ At the vehicle level, Kayotee studies propagation across the driving stack,
 DriveFI searches for critical faults using Bayesian methods, and
 DiverseAV exploits temporal data diversity to detect safety-critical
 errors~\cite{kayotee,drivefi,diverseav}. TGFI guides fault selection using
-neural-network sensitivity and evaluates the resulting driving behavior;
+neural-network sensitivity and evaluates the resulting driving behavior.
 TIARA combines model-level screening with vehicle-level reliability
 assessment~\cite{tgfi,tiara}. These studies motivate a joint view of
-computation and driving. For accelerator design, two related questions
-remain central: whether the error classes that most disturb a model are
-also those that most increase driving risk, and how that relationship
-changes with the driving environment and the downstream system's
-capacity to suppress errors.
+computation and driving. Accelerator reliability assessment needs to
+establish whether the error classes that most disturb a model are also
+those that most increase driving risk. It must also examine how that
+relationship changes with the driving environment and the downstream
+system's capacity to suppress errors.
 
 Answering these questions requires both broad scenario coverage and an
 explicit connection to hardware error effects. Detailed accelerator
@@ -80,7 +76,7 @@ simulation can expose implementation-specific propagation, but repeating
 it throughout long driving trials limits the scale of an evaluation.
 Software fault injection supports larger campaigns~\cite{mrfi}, provided
 that its abstraction is stated. A bit flip in a tensor represents a numerical
-corruption visible to inference; it is not a one-to-one representation of
+corruption visible to inference. It is not a one-to-one representation of
 a physical fault. A hardware event may instead be masked, terminate
 execution, or corrupt several values through data reuse~\cite{acceleratorprop}.
 An application-level analysis therefore needs to record the error's
@@ -90,9 +86,9 @@ conditional on those modeled errors from a chip's absolute failure rate.
 We present CARLA-FI, a CARLA-based fault injection and analysis framework
 for studying how AI hardware error effects influence autonomous driving.
 The framework connects three components with distinct roles. MRFI applies
-controlled numerical corruptions to selected weights or activations~\cite{mrfi};
-an agent adapter links those interventions to the driving model and its
-original controller; and CARLA supplies sensor observations, vehicle
+controlled numerical corruptions to selected weights or activations~\cite{mrfi}.
+An agent adapter links those interventions to the driving model and its
+original controller. CARLA supplies sensor observations, vehicle
 dynamics, and the evolving traffic scene~\cite{carlasim}. SimLingo provides
 the primary planned driving agent, with scenarios drawn from Bench2Drive
 to exercise different driving abilities~\cite{simlingo,bench2drive}.
@@ -105,7 +101,7 @@ distributions. By bypassing the model and holding an imposed prediction
 error fixed at the controller input, separate probes compare downstream
 responses across the tested conditions.
 
-The contributions of this work are as follows:
+This work makes three contributions.
 \begin{itemize}
 \item We present a modular framework that connects inference-level fault
 injection to CARLA driving tasks through an agent adapter. Its error
