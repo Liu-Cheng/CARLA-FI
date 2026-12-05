@@ -1,14 +1,16 @@
-\subsection{Mapping Accelerator Error Effects to Inference}
+\subsection{Mapping Accelerator Error Effects to Inference}\label{sec:hardwaremapping}
 
-An error class is defined by the tensor role, arithmetic format, affected
-bit or set of bits, and lifetime of the resulting corruption. These fields
-describe the observable error at a software boundary. For example, a
-corruption in a temporary operator result can be approximated by changing
-an activation consumed in one invocation. A corrupted stored parameter
-can be approximated by retaining a changed value across invocations.
-A below-tensor fault can also be masked, terminate execution, or affect
-multiple values. The trace records those categories separately whenever
-a lower-level reference is available.
+An error class describes the state visible to inference after a hardware
+event. It specifies the tensor role, arithmetic format, affected values
+and bits, and the lifetime of the corruption. An erroneous temporary
+operator result can be modeled by perturbing an activation in one
+invocation. A storage error can be modeled as a parameter corruption
+that is read across successive invocations. A hardware event can also
+alter multiple values when computations reuse the faulty state. Such
+effects require a joint perturbation that preserves the locations and
+lifetimes of the affected values. Approximating them with independent
+single-bit trials would lose this correlation. Effects that the configured
+injector cannot reproduce are recorded as outside its coverage.
 
 Let \(q\) index an error class and let \(\Delta_s(q)\) denote the excess
 hazard probability for that class in driving condition \(s\). Given a
@@ -18,21 +20,24 @@ conditional on the modeled intervention is
                  \Delta_s(w) = \sum_q w_s(q)\,\Delta_s(q),
                  \qquad \sum_q w_s(q)=1.
 \]
-Classes can therefore be oversampled in simulation and restored to the
-target distribution during analysis. A chip-independent campaign specifies
-software sampling weights. For a chip-specific interpretation, the weights
-would instead be derived from exposure and a calibrated distribution of
-observable effects. This requires a separate estimate of how often
-physical faults reach that boundary. The weighted estimate is conditional
-and has no units of failures per operating hour.
+We can sample rare classes more often and use the declared weights to
+recover the target mixture. When comparing driving conditions, we use
+the same weights across conditions for classes represented in each
+condition. A separate result can use condition-specific weights when the
+aim is to describe different error mixtures. Reporting the two estimates
+separately distinguishes differences in driving outcomes from differences
+in error composition. The weights describe the frequency of modeled
+software-visible effects. Translating conditional risk into a rate per
+operating hour additionally requires physical event rates, workload
+exposure, and the probability that a fault reaches the selected boundary.
 
-Calibration uses matched inference inputs at a selected operator boundary.
-A lower-level injector or accelerator fault log supplies a reference
-distribution of visible corruption patterns. For each reference event,
-the comparison records whether the fault is masked upstream, reaches the
-chosen boundary, or terminates inference. For faults reaching the
-boundary, it compares patterns such as the number of altered elements,
-numeric magnitude, persistence, and model-output deviation. If an error
-class cannot be represented by the software injector, it is recorded
-as outside coverage. This procedure supplies evidence about the
-correspondence between the injector and a target implementation.
+To test this mapping, we plan to compare the software injector with
+lower-level fault observations on matched inputs and arithmetic modes at
+selected operator boundaries. The comparison will distinguish events whose
+effects are masked upstream, events that produce visible corruptions, and
+events that terminate inference. For visible effects, it will compare the
+number and location of altered elements, numeric magnitude, persistence,
+and model-output deviation. The comparison will report the proportion of
+observed patterns represented by the software classes, along with uncovered
+effects. These observations could inform the weights for a specific
+accelerator and workload.
