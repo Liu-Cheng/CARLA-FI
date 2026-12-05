@@ -1,0 +1,154 @@
+\section{DLA-in-Loop Reliability Evaluation Platform} \label{sec:overview}
+\begin{figure*}
+\centering
+\begin{minipage}[!htbp]{0.65\linewidth}
+\includegraphics[width=4.5in]{figures/Platform.png}
+\caption{Overview of the DLA-in-Loop Reliability Evaluation Platform}
+\label{fig:platform}
+\end{minipage}%
+\begin{minipage}[!htbp]{0.35\linewidth}
+\centering
+\includegraphics[width=1.6in,height=1.2in]{figures/metric1.png}\\[3pt]
+\includegraphics[width=1.6in,height=1.2in]{figures/metric2.png}
+\caption{Reliability Metrics Comparison}
+\label{fig:metric}
+\end{minipage}
+%\caption{3 figure}
+\end{figure*}
+To address the above problem, we propose to put the DLA in the simulation loop of an autonomous driving system such that the DLA reliability can be systematically evaluated at the early chip design stage. The proposed reliability evaluation platform as shown in Figure \ref{fig:platform} is designed to be as modular and generic as possible for testing a variety of different autonomous driving systems. It has CARLA\cite{2017CARLA}, an open-source autonomous driving simulator, to provide autonomous driving performance evaluation. It has a master process for reading the driving test configuration, running parallel test tasks according to the system resources, and monitoring the status of the tasks. It also includes many sub processes for CARLA server, autonomous driving agent, experiment data logging, and so on. In addition, it has a simulation error injection module designed to be independent of the autonomous driving agent. In this case, the neural network module in agent can be replaced with our fault evaluation module with only minor modification.
+
+CARLA supports different autonomous driving modules such as the end-to-end autonomous driving and the modular pipeline based autonomous driving. Typically, it has GPUs to conduct the neural network processing used in the autonomous driving modules. To evaluate the pre-silicon DLA reliability in autonomous driving system, we have the deep learning tasks performed on the DLA with fault injection instead, which can be a cycle-accurate simulator. Then we can inspect the behaviors of the autonomous driving directly and evaluate the system level metrics such as total distance travelled before failure with the task monitor. Compared to the neural network model level metrics like classification accuracy, the high-level evaluation reveals the actual influence of the hardware faults in DLAs on the autonomous driving safety, which is more appropriate to guide the reliable DLA design. Nevertheless, the major challenge of the DLA-in-Loop simulation is that the low-level cycle accurate DLA simulation can be extremely time-consuming. To that end, we further have the DLAs implemented on FPGAs. At the same time, the fault injection is also replaced with the hardware implementation on FPGAs such that the entire DLA-in-loop evaluation platform can be conducted at real-time. 
+
+\iffalse
+\subsection{Overall Architecture}
+In order to tolerate various fault configurations, we propose a hybrid computing architecture (HCA), which has a dot-production processing unit (DPPU) seated along with the regular 2D computing computing array to recompute all the operations mapped on the faulty PEs in arbitrary locations. A typical DLA built on top of the proposed HCA is presented in Figure \ref{fig:mapping}. It selects both input features and weights to conduct the dot production on DPPU concurrently with the original 2D computing array in the DLA. However, the data flows in the 2D computing array and DPPU are different. As a result, data read from the input buffer and weight buffer for the 2D computing array can not be reused directly by the DPPU. Given typical output stationary data flow in the 2D computing array, input feature data aligned in channel dimension are read and distributed to PEs in the same column. DPPU consumes the input feature data in the same style but from a different input buffer location which is determined by the location of a faulty PE. Thereby, we have an additional read port added to ensure concurrent read for both the DPPU and the 2D computing array. 
+
+Weights in different filters are aligned and streamed to the 2D computing array in column direction while DPPU needs to have weights aligned in channel dimension and utilized in parallel to obtain an output with dot production. It can be found that weights are read in different manner on the 2D computing array and DPPU. To support the two distinct weight access patterns, we add a register file to backup the latest weights consumed by the 2D computing array. When the weights required by the DPPU are ready in the register file, they can be selected from the register file and sent to DPPU in parallel. The addresses used to select weights and input feature are generated with an address generation unit (AGU) based on the fault PE table which records the locations of the fault PEs. In addition, we have a ping-pong weight register file implemented such that the backup weights will not be replaced by the new streaming weights before DPPU completes all the processing on fault PEs. The results of DDPU are stored in registers and then written back to the output buffer sequentially when the output buffer port is available. The write addresses are also generated by AGU in combination with the fault PE table information. Similar to the weight register file, result registers are also duplicated and worked in ping-pong manner to avoid output data overwriting before storing them into the output buffer. 
+
+%Additionally, two register arrays, an index controller (including data selector ) and a dot-production processing unit is added. \red{For the two register arrays is used to transfer input data for the dot-production processing unit under fault-free condition; the index controller selected the input and weight data within 32 cycles of the faulty PE and transfers these data to the dot-production processing unit; the dot-production processing unit is used to recompute the data instead of faulty PEs and a group of registers is equipped for the dot-production processing unit to temporally store the results.}
+
+
+%With the output stationary data flow, each PE in the 2D computing array is responsible for the entire processing of an output feature data, but it performs one multiplication and accumulation per cycle. Thereby, it takes many cycles for the PE to obtain an output feature data. In contrast, DPPU with a series of multipliers and an addition tree performs the convolution in parallel. Suppose DPPU includes 32 multipliers, it is 32X faster than a PE in the 2D computing array. As shown in Fig.\ref{fig:mapping}, the weight data of all the 32 cycles will be filled into the weight registers in 32 cycles. Note that we use two group of registers. When one group of registers transfor data to the array, the other group will prefetch the weights needed for the next 32 cycles. Through the swapping of two sets of registers, the time of data loading can be hidden. The loading of the data in the input register array has a time correlation, so it can be loaded sequentially when the data is exhausted. Then, each row and column of the 2-D  computing computing array respectively fetches one input and one weight in the corresponding input register and weight register. While, according to the AGU of the DPPU, DPPU gets the corresponding one column of input data and one row of weight data of a faulty PE per cycle and performs multiplication and accumulation operation for these data simultaneously in the cycle. For each cycle, the result of DPPU is stored in the temporal buffer. Finally, after the 2-D  computing computing array writing the results of all the PEs into the output buffer, the DPPU write its recomputed results of the faulty PEs to override the results of the faulty PEs.
+
+
+\begin{figure}
+	\center{\includegraphics[width=0.9\linewidth]{figures/mapping.pdf}}
+    \caption{Overview of of a DLA with Hybrid Computing Architecture.}
+\label{fig:mapping}
+\vspace{-1em}
+\end{figure}
+
+\subsection{Data Flow for Fault Mitigation}
+\begin{figure*}
+	\center{\includegraphics[width=1\linewidth]{figures/pipeline.pdf}}
+    \caption{The dataflow of DPPU on the a typical DLA.}
+\label{fig:pipeline}
+\vspace{-1em}
+\end{figure*}
+
+To further illustrate the data flows in both the 2D computing array and DPPU, we present an example in Figure \ref{fig:pipeline}. In this example, the 2D computing array size is $32 \times 16$ and there are three faulty PEs in it. DPPU has 16 parallel multipliers and a corresponding adder tree. $d_{i,j,c}$ and $w_{i,j,c,o}$ represent a input feature data and a weight data respectively where $i$, $j$, $c$ and $o$ represent the row index, column index, input channel depth and output channel depth respectively. The convolution kernel size is $k \times k$ and the stride is 1. It takes a PE in the 2D computing array $k \times k \times c$ cycles to produce a convolution output. Without loss of generality, the example starts at Cycle $k \times k \times c - 1$ when the first column of PEs completes a set of output feature calculation. The 2D computing array occupies the output buffer until the last column of PEs produces output feature data. Then DPPU starts to use the output buffer and update the recomputed results to output buffer. While it usually takes the 2D computing array multiple cycles to complete an output feature calculation with output stationary data flow, the output buffer port keeps idle until new output feature data are written to it. The processing steps are detailed as follows:
+
+\begin{itemize}
+    \item At cycle $k\times k\times c-1$, the first column of PEs produces convolution output features and passes the weights to the second column of PEs. The weights used for the new output feature data calculation on the first column of PEs are loaded and stored in Pong register file.
+    
+    \item At cycle $ k\times k\times c $, the first column of PEs writes the calculated output feature to the output buffer and starts the calculation of new output features. Since PE(1,0) is faulty, the result written to the output buffer from this PE was wrong. While the input feature data and weights that are used to calculate the result remains in the input buffer and the Ping weight register file, they can be read and used to recompute the output feature data on DPPU. 
+    
+     \item At cycle $ k\times k\times c +15$, the Pong weight register files are filled with newly comping weights and they will be kept for 16 cycles. Weights coming in next cycle will overwrite data in Ping weight register file. Thereby, DPPU must finish the recomputing that depends on the weights stored in Ping weight register file at this cycle. Otherwise, the 2D computing array must be stalled until the recomputing finishes. Afterwards, the processing iterates like the first processing step until the end of the calculation.
+    
+    \item At cycle $ k\times k\times c + 16$, When all the columns of PEs write output feature data to output buffer, each PE may only conduct local accumulation because $c$ is usually much larger than 16 and it takes more cycles to obtain new output features. In this circumstance, the recomputed output feature data can be updated to the output feature buffer without conflicts. Meanwhile, DPPU also conducts the partial convolution in parallel with the 2D computing array and it needs to store the partial convolution results in output registers before the recomputed features are updated, so we also have DPPU equipped with ping-pong output registers. 
+    %the second column PE writes the calculated output feature back to the output buffer. The weights $\left [ w_{0,0,1,32},w_{0,0,1,33},...,w_{0,0,1,63} \right ]$ are transferred to the PEs in the first column of the 2D computing array. And the input $\left [ d_{0,0,1},d_{0,1,0} \right ]$ in the input buffer is transferred to each row of the first two columns. For DPPU, AGU takes out the fault information in the faulty PE table. Then generate the address information and take the data from the input buffer and Ping register file. After that, the DPPU will complete the recomputing with the data selected.
+    
+    %At cycle $k\times k\times c +2\rightarrow k\times k\times c +7$, each subsequent column of PE writes the calculation result back to the output buffer in sequence. The first column of PE continues to fetch data from the register, and each column of PE transfers the weight to the next level for each cycle. The input is taken from the input buffer and broadcast to each row of PE. The DPPU sequentially recalculates the data of the failed PE.
+    
+    \item At cycle $ k\times k\times c + 18$, all the computing on faulty PEs are updated in the output buffer. Both the 2D computing array and DPPU conduct the partial convolution locally, so the output buffer port is idle before the first column of PEs completes new output feature calculation. 
+    %The new weights used for the new output feature data calculation will be stored in Ping register file while the original weights stay in the Pong weight register file. The output register of the DPPU writes the recalculated result of the faulty PE ($P_{10}$) back to the output buffer. The corresponding write-back row address is: $8n + column index$, and the column address is: $row index$.
+    
+\end{itemize}
+
+ As shown in Figure \ref{fig:pipeline}, the overall processing is conducted iteratively. Each iteration can be divided into three phases i.e. 2D array write, DPPU write and idle from the perspective of output buffer. Each PE produces an output feature data per iteration. While a PE conducts one multiplication-accumulation per cycle, the processing time of an iteration is $T_{iteration}=c \times k \times k$. For the 2D array write, it takes up $T_{2D\_arrary\_write}=Col$ cycles per iteration where $Col$ refers to the number of PE columns in the 2D array. For the DPPU write, it needs $T_{DPPU\_write}=fault\_pe\_num$ cycles as DPPU updates the recomputed output feature data sequentially. To ensure pipelined processing on DPPU, the weights consumed by the 2D array must be fully backup in the ping-pong register file before DPPU starts the computing. The depth of the ping-pong weight register file is set to be $2\times max\_tolerable\_fault\_pe$ such that the register file can accommodate all the consumed weights by the 2D computing array before DPPU completes the recomputing. Accordingly, DPPU size i.e. the number of multipliers in DPPU is set to be $max\_tolerable\_fault\_pe$ to ensure that DPPU has sufficient computing capability to mitigate the faulty PEs in the 2D computing array. Note that $max\_tolerable\_fault\_pe$ refers to the maximum number of fault PEs that can be tolerated by DPPU without performance penalty.
+ 
+
+\subsection{Fault-Tolerant Strategy} \label{remaining-array}
+When the number of fault PE in the 2D computing array is smaller than the DPPU size i.e. the number of multipliers, the faults can be fully repaired with recomputing on DPPU according to the data flow presented in previous subsection. When the number of fault PEs further increases, we seek to preserve the computing capability as much as possible without altering the target neural network models. An intuitive approach is to stall the 2D computing array processing pipeline when the corresponding ping or pong register file is full and starts to swap to the pong or ping register file. The stall lasts until DPPU completes the recomputing and the stall time $T_{stall}$ can be calculated with Equation \ref{eq:1}. In this case, the additional processing time $T_{penalty}$ of each iteration can be obtained with Equation \ref{eq:2}. It is closely related with the number of fault PEs in the 2D computing array as well as the DPPU size while it is independent with the fault distribution of computing array. When the number of fault PE gets larger, the overall performance degrades dramatically compared to the design without PE faults, because the stall wastes the computing of the entire computing array.
+
+\begin{small}
+\begin{equation}
+\label{eq:1}
+\begin{aligned}
+    T_{stall}={fault\_PE\_num} - DPPU\_size
+\end{aligned}
+\end{equation}
+\vspace{-1em}
+\end{small}
+
+\begin{small}
+\begin{equation}
+\label{eq:2}
+\begin{aligned}
+    T_{penalty}=T_{stall} \times \frac{c \times k \times k}{DPPU\_size}
+\end{aligned}
+\end{equation}
+\vspace{-1em}
+\end{small}
+
+To alleviate the performance degradation caused by the stall of the 2D computing array, we discard some of the fault PEs such that DPPU can mitigate the rest of the fault PEs. With this approach, we may achieve better performance when the performance penalty caused by the discarded PEs is less than that incurred by the pipelining stall. Nevertheless, we can not discard a specific faulty PE directly, because the data flow entails a continuous regular computing array. Meanwhile, the border of the remaining computing array needs to be connected with the input buffer, the weight buffer and the output buffer required by the data flow. As a result, we need to discard all the PEs that are on the right of the faulty PEs that can not be repaired. Also DPPU can selectively recompute operations mapped on the faulty PEs to obtain the largest remaining computing array size.
+%While we notice that both the weights and output feature data are aligned to PE columns given the output stationary data flow, $Row$ weights and output feature data are loaded or stored in parallel from continuous address space. Particularly, $Row$ is usually set to be $2^n$ such that the data can be accessed efficiently from memory and on-chip buffers. When we discard a row of PEs with faults, the data alignment will be destroyed and the memory accesses as well as the on-chip buffer accesses become cumbersome. As a result, we only discard the fault PEs with the granularity of a column. When a column of PE is discarded, we can adapt the address generator unit to prevent the writing of the faulty PE column to output buffer while the data flow on the 2D computing array remains unchanged.
+
+DPPU is used to recompute the output features that are mapped to the fault PEs of the 2D computing array despite the number of fault PEs. It must be resilient enough to ensure the functionality. Otherwise, a single fault in DPPU may corrupt the whole accelerator. To improve the resilience of DPPU, we add redundant operators to DPPU as shown in Figure \ref{fig:deg}. Basically, the multipliers used in DPPU are divided into multiple groups and each group is equipped with a redundant multiplier. Instead of having the redundant multiplier shared by all the multipliers in the group, we have the redundant multiplier and the group of multipliers connected in a directed line and each multiplier can be configured to replace its downstream neighbor multiplier. When any of the multiplier fails, it can be replaced by its upstream multiplier immediately. Compared to the shared redundancy design, this approach can avoid high-fan-out connection to the redundant multipliers. Similarly, we also have the adders in the adder tree protected with the redundancy design. 
+
+\begin{figure}
+	\center{\includegraphics[width=0.8\linewidth]{figures/degradation1.pdf}}
+    \caption{DPPU Redundancy Design}
+\label{fig:deg}
+\vspace{-1em}
+\end{figure}
+
+%As the number of faulty PEs in the 2D array increases, repairing all faulty PEs will inevitably affect the overall performance, so when necessary, we will degrade the 2D array. The degradation of the array needs to be completed by modifying the data flow and shielding unnecessary parts of the array. The overall performance of the accelerator is optimized after the degradation. When it comes to degradation, then the problem arises: 1. Delete rows or columns; 2. When to degradate. %Here, we propose the algorithm\ref{alg:degradation}.
+
+%When deleting some PEs in the array, it will inevitably cause changes to other modules in the accelerator, such as data transmission in the array and storage in the data buffer. In order to reduce the modification to the original DLAs as much as possible, we uniformly choose to delete the column. This is because deleting the column will not affect the storage of data in the buffer. The detailed description is shown in Fig\ref{fig:row-col}. When deleting rows, the storage format of the data in the buffer will be affected. The amount of data stored in each row will be reduced. Deleting a column also causes a reduction in the amount of data written back, but the reduction is an entire row in the buffer. When the output of the current convolutional layer is used as the input of the next layer, the storage changes caused by deleting the rows will cause a great obstacle to the calculation of the next layer.Because the weight data is stored in the buffer in a fixed order. When the data in the input buffer and the data in the weight buffer are multiplied, the data that cannot be matched one-to-one will cause incorrect calculation results. In summary, the first problem can be solved.
+
+%\begin{figure}
+%	\center{\includegraphics[width=0.9\linewidth]{figures/row-col.pdf}}
+%   \caption{Illustration of comparison between delete row strategy and delete column strategy.}
+%\label{fig:row-col}
+%\vspace{-0.5em}
+%\end{figure}
+
+
+
+
+
+%For the second question: when to degradation. First of all, the degradation strategy is aimed at the situation where the overall performance of the array is greatly reduced due to the repair of faulty PEs. For a $c \times r$ array ($c$ represents the number of PEs in each column, $r$ represents the number of PEs in each row). The ratio of the computing power of a column of PE in the current computing array can be expressed by formula\ref{eq:4}. So formula\ref{eq:5} represents the conditions for implementing the degradation strategy. Where $t_{now}$ represents the running time of the current array, and $t_{init}$ represents the running time of the current array without failures on the same network. Whenever you need to delete, select the column with the largest number of failed PEs in the current array.
+
+
+% \subsection{Use of DPPU when there is no fault}
+% The newly added DPPU can actively repair the data of the faulty PE when there are faulty PEs in the 2-D  computing array. But when no fault occurs in the 2-D  computing array, by adding a group of registers, the DPPU can undertake part of the calculation task of the 2-D  computing array. In this way, there is no waste of the computing power of the DPPU. The specific method is as follows: as show in Fig.\ref{fig:mapping}. When there is no fault, the 32th and 33th register in the WRU will be enabled to store the new weights. Obtain the feature value in IRU in sequence, multiply the feature value by the weights in the 32th and 33th register of WRU, respectivly. store the calculation result in the result unit, and after the window calculation is completed, transfer the final result to the output buffer. In this way, the DPPU will become the 32th and 33th row of the pulse array, which will be responsible for the calculation task of the 2-D computing array.
+
+
+% \begin{algorithm}
+%     \caption{Degradation}
+%     \label{alg:degradation}
+%     \begin{algorithmic}[1]
+%         \Require Fault-free running time, $t_{init}$; Running time of current array size, $t_{now}$; Number of PEs in each row, $r$; Number of PEs in each column, $c$; Number of failures in each column, $\left \{ n_{0},n_{1},\cdots,n_{i} \right \}$; 
+%         \Ensure Deleted column, $c_{i}$; Number of deleted columns, $d_{c}$;
+%         %\Function {algorithm name}{input parameters}
+        
+%         \State $d_{c} = 0$
+%         %\State $d_{p} = 0$
+%     	\While {$\frac{t_{now}-t_{init}}{t_{init}}> \frac{r}{\left ( c-d_{c} \right )\times r}$}
+%     	    \State $d_{c} = d_{c} + 1$
+%             \State $l = MAX\left \{ n_{0},n_{1},\cdots,n_{i} \right \}$
+%             \State Delete the column $c_{i}$ with the number of faults $l$.
+%             \State Remove $l$ from $\left \{ n_{0},n_{1},\cdots,n_{i} \right \}$
+%         \EndWhile
+%     \end{algorithmic}
+% \end{algorithm}
+
+% In order to transmit data to the DPPU and the 2-D computing array at the same time, we have made some modifications to the register unit to ensure that the newly added register array can read data in two reading modes within one clock cycle. As shown in the Fig\ref{fig:reg}, the register contains two address decoding units, a controller, and two readout ports. The address decoder decodes the address information and selects the corresponding data for output. The two readout ports provide data to the 2-D computing array and DPPU respectively. One readout port sequentially takes 32 data from 32 registers per clock cycle and transmits them to the 32 PEs in the first column of the 2-D computing array. The other read port is controlled by the reg selector. The reg selector will select a register in the register array according to the index, and take out 32 data in the register in a cycle and transfers to the DPPU to complete the recomputing of a single faulty PE.
+% \begin{figure}
+% 	\center{\includegraphics[width=0.8\linewidth]{figures/register.pdf}}
+%     \caption{The illustration of Register unit structure.}
+% \label{fig:reg}
+% \vspace{-0.9em}
+% \end{figure}
+\fi

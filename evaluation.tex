@@ -1,0 +1,159 @@
+\section{Experiment} \label{sec:evaluation}
+In the experiments, we mainly investigate the difference between the reliability metrics of the network and the autonomous driving caused by the hardware faults in DLAs. We utilize an End2End Imitation Learning (IL) model\cite{2019Exploring} as an example for the autonomous driving. The perception module in IL model is ResNet34 and the back end of the IL model is full connection that outputs control signals including steer, throttle, brake to the simulated vehicle. Note that the signals normally range from -1 to 1. We choose Town01 as the test map and a normal traffic density in CARLA. Then we construct 100 driving missions that contain 25 paths and 4 types of weather
+as the benchmark. In each mission, the vehicle performs the autonomous driving from a starting point to an end point. Due to the DLA simulation speed limitation, we only inject random single even upset (SEU) faults to the inputs, weights and hidden states of the neural network models rather than the detailed DLA simulator for preliminary evaluation. The bit error rate (BER) is defined as the probability that a bit in inputs, weights, and hidden states flips.
+
+We have both network level metrics and autonomous driving metrics to evaluate the influence of the DLA faults. They are defined as follows.
+Two network level metrics are
+\begin{itemize}
+    \item \emph{Error Rate (ER)}: the probability that the network output differs from that of the golden run. The difference threshold is set to be 0.01 and smaller difference is ignored.
+    \item \emph{Mean Absolute Error (MAE)}: The average absolute error of the results with golden run.
+\end{itemize}
+The autonomous driving metrics are 
+\begin{itemize}
+    \item \emph{Mission success rate (MSR)}: The probability that the vehicle completes the mission without collision.
+    \item \emph{Mission completion (MC)}: The percentage of the travelled distance over the total distance in a mission.
+    \item \emph{Total distance traveled (TDT)}: the distance traveled by the vehicle before the mission is completed or failed.
+\end{itemize}
+
+The reliability evaluation with low-level network metrics and high-level autonomous driving metrics are illustrated in Fig 2. It can be observed that network level reliability metrics change gracefully with the rising BER while driving metrics exhibit much more significant change. In addition, the network level reliability metric has little variation under lower BER in the 100 driving missions. In contrast, the high-level reliability metrics show very large scale variations. It indicates that random faults can still cause non-trivial mission failure even under very low BER, which also demonstrates the great difference between these reliability metrics and the high-level reliability metrics are vital to the reliable DLA design. %We found that the automatic driving system is robust, with 2\% of the control data affected at a low BER (1e-6), and the automatic driving system still maintains proper operation. At further increase in BER, the success rate decreases significantly.
+
+%Considering that random flipping of the exponent part of a floating-point number leads to huge changes in the value, while the change of the significand part has less effect on the result, we conduct partial error-injection experiments assuming that the computation of the exponent is protected by some highly reliable mechanism (e.g., TMR). We found that the reliability and security of the system are substantially improved (Table 1). The results show that the reliability of the processor design can be improved at a small cost by protecting only a fraction of the important hardware units. 
+
+We also tried to integrate a cycle-accurate DLA simulator in CARLA for more accurate system level reliability evaluation. Nevertheless, the low-level simulation is more than two or three orders of magnitudes slower than the normal neural network processing on GPUs. As a result, the autonomous driving simulation cannot finish the experiment in more than a week. Therefore, FPGA acceleration is imperative for the pre-silicon DLA reliability evaluation targeting at the safety autonomous driving system.
+
+\iffalse
+\subsection{Experiment setup}
+\textbf{Accelerator Configurations} The proposed deep learning accelerator with HCA is implemented in Verilog and synthesized with Design Compiler under TSMC 40nm technology. The computing array size and DPPU size  are set to be $32\times 16$ and 16 respectively. The input feature buffer size is 128KB, output feature buffer size is 128KB and the weight buffer size is 416KB. The weight register file size is 1KB. The result register file in DPPU is 32byte. The PE fault table size is $16 \times 9$bits. Each entry of the table includes row index and column index of a faulty PE. Both the data width of weights and input feature data is 8bit. Four multipliers in DPPU are considered as a group and equipped with a redundant multiplier. Three adders in DPPU are grouped and protected with a redundant adder. For the classical redundancy design, we implemented three approaches including RR, CR, and DR. 
+
+\textbf{Chip Area} Figure \ref{Circuit area} shows the chip area of the DLAs with different redundant computing architectures. As the 2D computing array is $32 \times 16$, a column includes more PEs, CR consumes more chip area. DR requires 32 redundant PEs as well but more multiplexers to enable fault PE replacement on both a row of PEs and a column of PEs, so it consumes more chip area accordingly. HCA needs 16 multipliers and adders, which consume only a fractional chip area. However, HCA needs one more read port in the input buffer which incurs considerable chip area. As a result, the total chip area of HCA gets larger than RR and CR but it is still smaller than DR.
+
+% \begin{table}
+% \centering
+%   \caption{Chip area under different redundancy design strategies}
+%   \label{Circuit area}
+%   \begin{tabular}{cccccc}
+%     %\toprule 
+%     \hline
+%       Strategy & array & RR & CR & DR & HCA \\
+%     \hline
+%   % \midrule
+%       Area ($mm^{2}$) & 5.274 & 5.371 & 5.414 & 5.422 & 5.323 \\
+%  % \bottomrule
+%     \hline
+% \end{tabular}
+% \vspace{-1em}
+% \end{table}
+
+\begin{figure}
+	\center{\includegraphics[width=0.8\linewidth]{figures/area.pdf}}
+    \caption{Chip area under different redundancy design strategies.}
+\label{Circuit area}
+\vspace{-1.5em}
+\end{figure}
+
+\textbf{Fault Models} To evaluate the reliability of the redundancy designs, we have two different fault distribution models i.e. random distribution model and clustered distribution model implemented. For the random distribution model, the faults are randomly distributed across the entire computing array. For the clustered distribution model which is usually used to model the manufacture defects, hardware faults tend to be close to each other and we adopt the model proposed in \cite{meyer1989modeling}. Meanwhile, we notice that the influence of hardware faults is closely related with the fault distribution, so we generate 100000 configurations randomly for each fault injection rate and average the evaluation in the experiment. 
+% and the error rate of a PE ($p_{i}$) is formulated in Equation \ref{eq:cluster} where $p$ represents the average error rate, $d_{ic}$ stands for the distance between the $i$th PE and the center PE of the cluster, and $\alpha $ refers to clustering factor.
+
+%\begin{small}
+%\begin{equation}
+%\label{eq:cluster}
+%\begin{aligned}
+%    P_{i}=p(1+(\frac{1}{d_{ic}})^{\alpha })
+%\end{aligned}
+%\end{equation}
+%\end{small}
+
+Since we mainly focus on the reliability of the computing array, we use PE error rate as the metric similar to the works in \cite{zhang2018analyzing} and \cite{qian2016optimal}. However, there is still a lack of references demonstrating the practical PE error rate range. We observe that most of the prior works conducting the fault analysis in bit level and they typically choose the bit error rate as the fault injection metric \cite{mittal2020survey}\cite{mahdiani2012relaxed}\cite{neggaz2018reliability}. The bit error rate used typically ranges from $1 \times 10^{-7}$ to $1 \times 10^{-3}$, so the PE error rate can be estimated with Equation \ref{eq:error_rate} assuming that any bit error in a PE will cause the PE failure. Note that $reg\_bit\_num$ refers to the total number of bits of the registers in a PE. In this work, each PE includes two 8bit input registers, a 16bit intermediate register and a 32bit accumulation register, so $reg\_bit\_num=64$. Thus, the PE error rate ranges from $0\%$ to $6\%$ accordingly. %The relation between the PE error rate and bit error rate is presented in Figure \ref{fig:pe_error_rate}. 
+
+\begin{small}
+\begin{equation}
+\label{eq:error_rate}
+\begin{aligned}
+    PE\_error\_rate = 1-(1-bit\_error\_rate)^{reg\_bit\_num}
+\end{aligned}
+\end{equation}
+\vspace{-1em}
+\end{small}
+
+%\begin{figure}
+%	\center{\includegraphics[width=0.8\linewidth]{figures/pe_error_rate.pdf}}
+%    \caption{The relation between the PE error rate and bit error rate.}
+%\label{fig:pe_error_rate}
+%\vspace{-0.5em}
+%\end{figure}
+
+\textbf{Network benchmark} To evaluate the performance of accelerators, we have a set of representative neural network models including Alexnet, VGG, Resnet, and YOLO used as the benchmark. Alexnet, VGG and Resnet are classical models used for classification, while YOLO is mostly used for object detection. All the models target ImageNet. We measured the performance of the benchmark on the DLAs with different redundancy design approaches using SCALE-sim\cite{samajdar2018scale}.
+
+\subsection{Reliability Comparison}
+We evaluate the reliability of the DLAs with two major metrics. One of the metrics is the fully functional probability and it can important for the applications that do not allow performance degradation. Since the DPPU size is 16, the probability drops to 0 when the number of fault PEs exceeds 16 at 3.13\% PE error rate. Nevertheless, the probability drops slightly when the PE error rate is less than 3.13\% according to Figure \ref{fig:survival}. The drop is mainly caused by the failure of DPPU which increases with the PE error rate. In contrast, the fully functional probability of RR, CR and DR is much lower under the same PE error rate. The advantages of HCA are more significant under clustered fault distribution model because HCA is not affected by the uneven fault distribution. %When the PE error rate is higher, DR that includes 32 redundant PEs can be fully functional with certain probability, but the probability is low especially for the clustered fault distribution model.
+
+\begin{figure}
+	\center{\includegraphics[width=0.9\linewidth]{figures/survival1.pdf}}
+    \caption{Fully functional probability of DLAs with different redundancy approaches.}
+\label{fig:survival}
+\vspace{-1em}
+\end{figure}
+
+When the applications do not require fully functional accelerators, we may have more design options to maintain the functionality with performance degradation. In this case, the remaining computing power becomes critical. Note that the remaining computing power refers to the computing power of the remaining continuous computing array as defined in Section \ref{remaining-array}. Figure \ref{fig:available} reveals the remaining computing power normalized to that of the DLAs without hardware faults. It can be observed that the HCA shows much higher computing power under all the different PE error rate and the performance gap enlarges with the increase of the PE error rate. This is mainly caused by the flexibility of HCA that allows the DPPU to select the most critical faulty PEs to repair such that the remaining computing array can be larger. In contrast, there is little space left for the RR, CR and DR to optimize the remaining computing array size. 
+
+\begin{figure}
+	\center{\includegraphics[width=0.85\linewidth]{figures/available1.pdf}}
+    \caption{Normalized computing power of DLAs with different redundancy approaches.}
+\label{fig:available}
+\vspace{-1em}
+\end{figure}
+
+\begin{figure}
+	\center{\includegraphics[width=0.85\linewidth]{figures/ratio1.pdf}}
+    \caption{Normalized performance of DLAs with different redundancy approaches}
+\label{fig:ratio}
+\vspace{-1.5em}
+\end{figure}
+
+\subsection{Design Scalability Analysis}
+\begin{figure}
+	\center{\includegraphics[width=0.85\linewidth]{figures/Scalability1.pdf}}
+    \caption{Scalability of HCA and RR on the computing array size.}
+\label{fig:scalability}
+\vspace{-1.5em}
+\end{figure}
+
+\begin{figure}
+\vspace{-1em}
+	\center{\includegraphics[width=0.85\linewidth]{figures/DPPU1.pdf}}
+    \caption{Scalability of DPPU on the same computing array size.}
+\label{fig:DPPU}
+
+\end{figure}
+
+We also evaluate the performance of the benchmark neural networks when they are deployed on the DLAs with hardware faults. The performance is normalized to that obtained from DLAs without hardware faults. The average performance is presented in Figure \ref{fig:ratio}. It reveals that HCA outperforms the other redundancy design approaches significantly, which is roughly consistent with the experiments in Figure \ref{fig:available} though the neural networks also affect the performance.
+
+To gain insight of DPPU, we investigate the scalability of the fault tolerant design approaches by evaluating three DLAs with different computing array sizes i.e. $32 \times 8$, $32 \times 16$ and $32 \times 32$. While CR, RR and DR scale similarly but along with the row size, column size and diagonal size respectively, we only compare RR and HCA which include the same number of redundant PEs under the three array configurations. The fully functional probability of the DLAs under different fault injection rate is shown in Figure \ref{fig:scalability}. It shows that HCA keeps similar fully functional probability when the computing array size scales. In contrast, the fully functional probability deteriorates with the increase of the array size. Given a fixed computing array size $32 \times 16$, we scale the DPPU size from 8 to 32 and measure the fully functional probability. The result as shown in Figure \ref{fig:DPPU} reveals that the fully functional probability improves almost proportional to the DPPU sizes, which also demonstrates the high scalability of HCA.
+
+%Scalability is a factor that people often consider when designing solutions. In order to analyze the scalability of HCAA, we expanded the shrinking arrays to 16 × 8, 16 × 16, and 32 × 16 sizes, respectively, and obtained the possibility that the fault cannot be completely repaired under different fault probability. As shown in the Figure\ref{fig:scalability}, after the array is expanded, HCAA still 
+
+%maintains good repair capabilities, while the performance of other redundancy schemes quickly declines. The main reason is that the number of redundant units in the redundancy strategy is related to the size of the entire column, so the number of repairable faults will vary with the array. This is why column redundancy is superior to row redundancy in the array we choose. For diagonal redundancy, although the repair range of each redundant PE is increased, the number of repairable faults is also related to the size of the array. The repair capability of HCAA has nothing to do with the size of the array and is not affected by the number of failures, so the probability of the array not working properly is low.
+
+
+% \begin{figure}
+%     \centering
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability1.pdf}}  
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability2.pdf}} 
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability3.pdf}}  
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability4.pdf}}
+%           \caption{The scalability test of each fault-tolerant strategy under the random failure distribution model: (a): row redundancy strategy, (b): column redundancy strategy, (c): diagonal redundancy strategy, (d): DPPU strategy.}
+%     \label{scalability1}
+% \end{figure}
+
+
+
+% \begin{figure}
+%     \centering
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability5.pdf}}  
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability6.pdf}}
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability7.pdf}}  
+%         \subfigure[]{\includegraphics[width=0.95\hsize]{figures/scalability8.pdf}}
+%           \caption{The scalability test of each fault tolerance strategy under the fault cluster distribution model: (a): row redundancy strategy, (b): column redundancy strategy, (c): diagonal redundancy strategy, (d): DPPU strategy.}
+%     \label{scalability2}
+% \end{figure}
+\fi

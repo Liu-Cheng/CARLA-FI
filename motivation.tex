@@ -1,0 +1,31 @@
+\section{Background and Motivation} \label{sec:motivation}
+\subsection{Deep Learning Accelerator Architecture}
+\begin{figure}
+	\center{\includegraphics[width=0.8\linewidth]{figures/accelerator.pdf}}
+    \caption{A typical DLA with 2D computing array architecture.}
+\label{fig:accelerator}
+\vspace{-1em}
+\end{figure}
+
+A typical DLA with 2D computing array is shown in Figure \ref{fig:accelerator}. The computing array is composed of multiple homogeneous connected PEs. Each PE includes a multiplier and an accumulator and can only communicate with its neighbors. Neural network operations such as convolution can be mapped to the computing array and executed in lock-step. To ensure the high-throughput processing, the input data, weights and output must be stored in on-chip buffers to avoid external memory access stalls. In this work, we adopt a widely used output stationary data flow for the deep neural network execution. Each PE is responsible for the processing of a single output feature data and PEs in the same column calculate different output feature data in the same output channel. %In this case, we need to read input feature data and weights from various locations of the on-chip buffers concurrently when they are sequentially stored in the on-chip buffers. In addition, the same data may also be loaded multiple times. Because the pattern of the weight is different from the input pattern, the two types of data are stored in the buffer in different modes. The two types of data are read into the buffer array at their own pace to complete the calculation.%While it is expensive to increase the on-chip buffer ports or duplicate the data, usually a set of register files are inserted between the weight/input buffers and the computing array to improve the data reuse and alleviate the on-chip buffer accesses. The sizes of the register files are closely related with the computing array size. In this example, suppose the data width are 8 and the array size is $32 \times 8$. The weight register file and the input register file size are set to be $16 \times 32 \times 8bit$ and $32 \times 32 \times 8bit$ respectively.
+
+\subsection{Influence of Faulty Computing Array}
+To analyze the influence of faulty computing array, we inject random bit flip errors to registers of the PEs in a $32 \times 8$ computing array. Both input feature data and weights are 8bit fixed point while the accumulator in each PE is set to be 32bit in case of computing overflow. We have a cycle-accurate DLA simulator implemented following the architecture mentioned in previous sub section for the fault analysis and run a typical digital classification task with MNIST dataset. For each bit error injection rate, we generate 50 fault configurations with different random seeds and evaluate the prediction accuracy. The experiment result is shown in Figure \ref{fig:bit}. It reveals that the prediction accuracy varies dramatically across the different fault configurations. The prediction accuracy may drop considerably even under very low error injection rate. Thereby, protecting the computing array is necessary for mission-critical applications despite the fault injection rate. 
+
+On top of the prediction accuracy, we also evaluate the classical hardware redundancy strategies i.e. RR, CR and DR for the regular 2D computing array and measure the fully functional probability of the computing array under different PE error rate. The evaluation result is shown in Figure \ref{fig:mo}. It can be observed that these classical redundant design approaches can hardly mitigate all the faulty PEs even when the PE error rate is 1\% and the situation deteriorates with the increase of the fault injection rate, which can be rather risky for mission-critical AI applications.  
+
+
+\begin{figure}
+	\center{\includegraphics[width=0.9\linewidth]{figures/bit-flipping.pdf}}
+    \caption{Prediction accuracy of a neural model executed on a typical DLA with different PE error rate. For each PE error rate, 50 random fault configurations are evaluated on MNIST.}
+\label{fig:bit}
+\vspace{-1em}
+\end{figure}
+
+\begin{figure}
+	\center{\includegraphics[width=0.85\linewidth]{figures/motivation.pdf}}
+    \caption{The fully functional probability of the 2D computing array under different PE error rate.}
+\label{fig:mo}
+\vspace{-1em}
+\end{figure}
+
