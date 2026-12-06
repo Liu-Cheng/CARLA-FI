@@ -21,7 +21,9 @@ We present CARLA-FI, a fault injection framework for assessing the
 application-level consequences of accelerator error effects. CARLA-FI
 specifies the location and duration of a modeled numerical corruption and
 aligns it with the driving model prediction, the applied vehicle control,
-and the resulting simulator state. It identifies hazards from predefined
+and the resulting simulator state. The planned evaluation uses SimLingo
+on Bench2Drive scenarios to study propagation through a fixed driving system.
+It identifies hazards from predefined
 predicate violations and uses paired fault-free and fault-injected rollouts
 to estimate excess risk. A matched controller-input intervention probes
 downstream tolerance across driving conditions while holding the imposed

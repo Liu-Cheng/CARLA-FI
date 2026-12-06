@@ -2,7 +2,7 @@
 
 Checked 2026-12-05. This revision expands Section III. The approved Introduction and Related Work are unchanged.
 
-Update on 2026-12-06. The BF16 requirement identified below has now been implemented as a project-local native MRFI patch and validated on CPU and CUDA in both model environments. See `software/mrfi-bf16/` and `research/deployment-status.md`. The notes below retain the original source-check context. Full driving-model injection remains unvalidated.
+Update on 2026-12-06. The BF16 requirement identified below has now been implemented as a project-local native MRFI patch and validated on CPU and CUDA in both model environments. Offline model checks have additionally verified same-precision MRFI transparency and selected internal activation bit flips. See `software/mrfi-bf16/model-validation/` and `research/deployment-status.md`. The research evaluation now uses SimLingo as its sole driving agent. Closed-loop injection and driving outcomes remain unvalidated. The technical-source notes below retain the historical source-check context and are superseded by this status update where implementation status differs.
 
 ## Technical sources
 

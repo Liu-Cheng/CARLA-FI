@@ -16,16 +16,18 @@ and associates their records with simulation time. CARLA generates sensor
 observations, executes vehicle commands, and evolves the traffic
 scene~\cite{carlasim}. A campaign manager coordinates paired runs and
 preserves their configurations. Offline analysis applies common event
-definitions to the resulting records. This separation allows a driving
-agent to be replaced without redefining the safety outcomes, while keeping
-its model-specific injection sites explicit.
+definitions to the resulting records. The adapter declares the
+model-specific injection sites, while the outcome analysis uses vehicle
+and scene records with common safety criteria.
 
 The following subsections specify the integration and measurement
-contracts. The deployed platform includes CARLA 0.9.15, SimLingo as the
-primary agent, and TransFuser++ as a second driving
-policy~\cite{simlingo,biases}. Component checks cover rendering, offline
-inference, and the injection primitives. Complete driving rollouts and
-injection within the driving models remain to be validated.
+contracts. The evaluation uses CARLA 0.9.15 and SimLingo as a
+representative driving agent~\cite{simlingo}. It studies the propagation
+of faults through one fixed model and its original control system.
+Component checks cover rendering, offline inference, injection
+primitives, and a selected internal activation hook. Complete driving
+rollouts and the consequences of injection during driving remain to be
+validated.
 Section~\ref{sec:evaluation} distinguishes this deployment status from
 the planned reliability experiments.
 \input{architecture}
@@ -66,13 +68,16 @@ without a numerical conversion through FP32 and leaves the input tensor
 unchanged. The usual MRFI operator names provide the extended behavior
 without registering an external injector.
 
-The extension has passed bit-level tests on CPU and GPU in both deployed
-environments, including all 16 positions, exceptional values, and MRFI
-activation and parameter hooks in small test modules. Driving-model
-integration still requires verification of the actual tensor type,
-module invocation, and injection lifetime. With injection disabled,
-predictions and final commands will be compared against the original agent
-to detect changes introduced by the wrapper itself.
+The extension has passed bit-level tests on CPU and GPU, including all
+16 positions, exceptional values, and MRFI activation and parameter hooks
+in small test modules. An offline SimLingo check has also verified the
+actual tensor type, invocation, and bit pattern at one internal Linear
+output. With injection disabled, its inspected predictions and decoded
+text match the unwrapped model under the same precision. Each additional
+campaign target still requires verification of its invocation and error
+lifetime. Closed-loop validation will compare predictions and final
+commands against the original agent to detect changes introduced by the
+wrapper itself.
 
 \subsection{Fault Model and Injection}
 An injection specification contains the module and tensor role, element

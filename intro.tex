@@ -89,8 +89,8 @@ The framework connects three components with distinct roles. MRFI applies
 controlled numerical corruptions to selected weights or activations~\cite{mrfi}.
 An agent adapter links those interventions to the driving model and its
 original controller. CARLA supplies sensor observations, vehicle
-dynamics, and the evolving traffic scene~\cite{carlasim}. SimLingo provides
-the primary planned driving agent, with scenarios drawn from Bench2Drive
+dynamics, and the evolving traffic scene~\cite{carlasim}. The planned evaluation
+uses SimLingo as a representative driving agent, with scenarios drawn from Bench2Drive
 to exercise different driving abilities~\cite{simlingo,bench2drive}.
 Aligned records connect each applied error to model predictions, vehicle
 commands, and physical outcomes. Predefined safety predicates identify
