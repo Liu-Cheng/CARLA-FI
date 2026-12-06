@@ -20,11 +20,14 @@ definitions to the resulting records. This separation allows a driving
 agent to be replaced without redefining the safety outcomes, while keeping
 its model-specific injection sites explicit.
 
-The following subsections specify the proposed integration and measurement
-contracts. The primary target is the released SimLingo agent with CARLA
-0.9.15~\cite{simlingo}. The compatibility checks and experiments in
-Section~\ref{sec:evaluation} are needed to establish that an implementation
-satisfies these contracts.
+The following subsections specify the integration and measurement
+contracts. The deployed platform includes CARLA 0.9.15, SimLingo as the
+primary agent, and TransFuser++ as a second driving
+policy~\cite{simlingo,biases}. Component checks cover rendering, offline
+inference, and the injection primitives. Complete driving rollouts and
+injection within the driving models remain to be validated.
+Section~\ref{sec:evaluation} distinguishes this deployment status from
+the planned reliability experiments.
 \input{architecture}
 
 \subsection{Driving-Agent Integration}
@@ -52,15 +55,24 @@ initializes these states according to the original agent's reset behavior.
 Compatibility also depends on the actual numerical representation. The
 released SimLingo agent constructs its model under a BF16 default data type,
 casts camera images to BF16, and converts predicted waypoints to FP32
-before control~\cite{simlingocode}. MRFI's existing floating
-bit-flip modes cover FP16, FP32, and FP64~\cite{mrfisource}. Internal BF16
-injection therefore requires a representation-preserving error operator
-and bit-level validation. Converting a BF16 value to FP32 and flipping a
-bit there would define a different intervention. Campaigns are limited
-to verified module boundaries and formats, including checks that hooks
-can access the selected tensors. With injection disabled, predictions
-and final commands are compared against the original agent to detect
-changes introduced by the wrapper itself.
+before control~\cite{simlingocode}. The upstream MRFI floating bit-flip
+modes cover FP16, FP32, and FP64~\cite{mrfisource}. We extend the existing
+fixed-bit and random-bit operators to recognize BF16 directly. The
+extension reinterprets the selected BF16 values as 16-bit integers,
+applies an XOR mask, and reinterprets the result as BF16 on the same
+device. Bit 15 is the sign, bits 7 through 14 are the exponent, and bits
+0 through 6 are the fraction. This operation preserves the representation
+without a numerical conversion through FP32 and leaves the input tensor
+unchanged. The usual MRFI operator names provide the extended behavior
+without registering an external injector.
+
+The extension has passed bit-level tests on CPU and GPU in both deployed
+environments, including all 16 positions, exceptional values, and MRFI
+activation and parameter hooks in small test modules. Driving-model
+integration still requires verification of the actual tensor type,
+module invocation, and injection lifetime. With injection disabled,
+predictions and final commands will be compared against the original agent
+to detect changes introduced by the wrapper itself.
 
 \subsection{Fault Model and Injection}
 An injection specification contains the module and tensor role, element
@@ -138,58 +150,7 @@ waypoint perturbation directly at the controller input. This separates the
 downstream response to a prescribed error from changes in the model's
 susceptibility to bit flips.
 
-\subsection{Hazard Identification and Recovery}
-The outcome analyzer uses simulator state to evaluate operational safety
-predicates. A hazard event denotes a sustained violation of one of these
-predicates. This provides a reproducible observable endpoint for the
-campaign, rather than an exhaustive definition of all real-world hazards.
-The analysis retains the underlying continuous measures so that threshold
-sensitivity can be examined without rerunning the injections.
-
-For longitudinal conflicts, let \(g(t)\) be the net gap to a participant on
-the same path and let \(v_c(t)\) be signed closing speed, positive when the
-gap decreases. For such participants with positive separation, a
-time-to-collision surrogate is
-\begin{equation}
-\operatorname{TTC}(t)=
-\begin{cases}
-g(t)/v_c(t), & g(t)>0,\ v_c(t)>\epsilon,\\
-\infty, & g(t)>0,\ v_c(t)\leq\epsilon,
-\end{cases}
-\end{equation}
-where \(\epsilon\) excludes negligible closing motion. The predicate tests
-whether TTC falls below a declared threshold for the required duration.
-Outside this geometric domain, TTC is marked not applicable. Collisions
-are identified independently using CARLA contact events. This constant-velocity
-surrogate does not describe every intersection or crossing interaction.
-Its use is restricted to the specified geometry, with other conflict
-predicates requiring their own definitions~\cite{ssam}.
-
-The lateral predicate measures the ego-vehicle footprint relative to the
-permitted driving region. That region follows the road geometry and
-authorized maneuver, allowing a valid lane change without treating every
-lane-marking crossing as hazardous. The criterion specifies the allowed
-boundary excursion and its minimum duration. CARLA collision and
-infraction events are retained as additional outcomes, together with route
-progress and task completion~\cite{leaderboard}. A traffic violation, a
-hazard predicate violation, and a collision can co-occur, but they are not
-interchangeable labels.
-
-Consecutive violating frames for the same predicate and interaction are
-merged into one event. Each event records the participant or boundary,
-onset, duration, peak severity, and any subsequent collision. Recovery
-requires return to the declared safety envelope for a minimum dwell time.
-A single safe frame cannot establish recovery. The thresholds, merging
-rules, and dwell times are fixed before the confirmatory campaign.
-If the planned observation window ends before recovery or a competing
-event, the recovery time is right-censored.
-A collision that terminates the run is recorded as a competing outcome.
-Recovery after a hazard does not erase the earlier event.
-
-Ground-truth simulator state is used only by the offline evaluator. Any
-runtime detector or protection policy must use signals available to the
-driving agent. This distinction permits consistent retrospective scoring
-without giving the evaluated vehicle privileged knowledge of the scene.
+\input{hazard-analysis}
 
 \subsection{Paired Risk Estimation and Failure Accounting}
 For scenario condition \(s\), let \(H^{\mathrm{FI}}_{si}\) and
@@ -217,7 +178,8 @@ different exclusions can change the population being compared.
 Fault-induced inference failure remains an outcome of the campaign.
 The trace identifies any resulting agent fallback, termination, and
 observable vehicle behavior. Infrastructure failures are recorded
-separately. An incompletely observed safety endpoint is marked unknown
-rather than safe, and its possible effect is examined through bounds or
+separately. An observed hazard establishes a positive endpoint even if
+later coverage is lost. Without an observed hazard, incomplete coverage
+leaves the endpoint unknown, and its possible effect is examined through bounds or
 sensitivity analysis. These records make clear which population and
 observation coverage support each reported probability.

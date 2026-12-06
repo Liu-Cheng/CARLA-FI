@@ -1,0 +1,219 @@
+--- a/mrfi/error_mode.py
++++ b/mrfi/error_mode.py
+@@ -18,6 +18,7 @@
+     - Integer fault injectors usually REQUIRES quantization.
+     - Float bit flip injectors usually NOT use quantization. 
+ """
++from operator import index
+ from typing import Optional, Sized, Union
+ 
+ import numpy as np
+@@ -114,13 +115,75 @@
+         bit_width = 16
+         nptype = np.float16
+         npinttype = np.int16
++    elif floattype == torch.bfloat16 or floattype == 'bfloat16':
++        bit_width = 16
++        nptype = torch.bfloat16
++        npinttype = None
+     else:
+         raise TypeError("Unknown float type '%s'"%str(floattype))
+     
+     return bit_width, nptype, npinttype
+ 
+-def FloatRandomBitFlip(x_in: torch.Tensor, 
+-                       floattype: Optional[Union[np.float16, np.float32, np.float64]] = None,
++def _validate_float_bits(x_in, bit, bit_width):
++    def validate_index(value):
++        if isinstance(value, (bool, np.bool_)):
++            raise TypeError('bit indices must be integers')
++        try:
++            value = index(value)
++        except TypeError as exc:
++            raise TypeError('bit indices must be integers') from exc
++        if not 0 <= value < bit_width:
++            raise ValueError(f'bit indices must be in [0, {bit_width - 1}]')
++        return value
++
++    if isinstance(bit, torch.Tensor):
++        if bit.dtype == torch.bool or bit.is_floating_point() or bit.is_complex():
++            raise TypeError('bit indices must be integers')
++        if bit.ndim == 0:
++            return validate_index(bit.item())
++        if bit.numel() != x_in.numel():
++            raise ValueError(f'expected {x_in.numel()} bit indices, got {bit.numel()}')
++        bits = bit.to(device=x_in.device, dtype=torch.int64)
++        if torch.any((bits < 0) | (bits >= bit_width)).item():
++            raise ValueError(f'bit indices must be in [0, {bit_width - 1}]')
++        return bits.reshape(x_in.shape)
++
++    values = np.asarray(bit, dtype=object)
++    if values.ndim == 0:
++        return validate_index(values.item())
++    if values.size != x_in.numel():
++        raise ValueError(f'expected {x_in.numel()} bit indices, got {values.size}')
++    indices = [validate_index(value) for value in values.flat]
++    return torch.tensor(indices, dtype=torch.int64, device=x_in.device).reshape(x_in.shape)
++
++
++def _flip_bfloat16(x_in, bit):
++    values = x_in.detach().to(dtype=torch.bfloat16)
++    raw = values.contiguous().reshape(-1).view(torch.int16).reshape(x_in.shape)
++    if isinstance(bit, torch.Tensor):
++        mask = (torch.ones_like(bit) << bit).to(torch.int16)
++    else:
++        mask = -32768 if bit == 15 else 1 << bit
++    flipped = torch.bitwise_xor(raw, mask)
++    return flipped.reshape(-1).view(torch.bfloat16).reshape(x_in.shape).to(dtype=x_in.dtype)
++
++
++def _flip_numpy_float(x_in, bit, nptype, npinttype):
++    values = x_in.detach().cpu()
++    if values.dtype == torch.bfloat16:
++        # NumPy has no native BF16 dtype. This branch is an explicit cast to another precision.
++        values = values.float()
++    np_values = values.numpy().astype(nptype, copy=True, order='C')
++    if isinstance(bit, torch.Tensor):
++        bit = bit.to(device='cpu', dtype=torch.int64).numpy().astype(npinttype)
++    mask = np.left_shift(np.ones(x_in.shape, dtype=npinttype), bit)
++    raw = np_values.view(npinttype)
++    np.bitwise_xor(raw, mask, out=raw)
++    return torch.tensor(np_values, dtype=x_in.dtype, device=x_in.device)
++
++
++def FloatRandomBitFlip(x_in: torch.Tensor,
++                       floattype: Optional[Union[np.float16, np.float32, np.float64, torch.dtype, str]] = None,
+                        suppress_invalid: bool = False):
+     """Flip bit randomly on float values
+     
+@@ -128,36 +191,30 @@
+     
+     Args:
+         floattype: 
+-            Should be one of "float16", "float32", "float64".
+-            if `None`, use the input tensor type, usually is "float32".
++            Use float16, float32, float64, or bfloat16. If None, use the input
++            dtype. An explicit type converts the values before flipping and
++            converts the result back to the input dtype.
+         
+         suppress_invalid:
+             if `True`, set flipped inf/nan value to 0.
+     """
+     bit_width, nptype, npinttype = _get_float_type(x_in, floattype)
+-    bit = torch.randint_like(x_in, 0, bit_width)
+-    bitmask = 1 << bit.cpu().numpy().astype(npinttype)
+-    
+-    np_value = x_in.cpu().numpy()
+-    if nptype != np_value.dtype: 
+-        np_value = np_value.astype(nptype)
+-    np_value.dtype = npinttype # trickly change type
+-
+-    np_value ^= bitmask
+-    np_value.dtype = nptype
+-
+-    res = torch.tensor(np_value, dtype=x_in.dtype, device=x_in.device)
++    if nptype == torch.bfloat16:
++        bit = torch.randint(bit_width, x_in.shape, device=x_in.device)
++        res = _flip_bfloat16(x_in, bit)
++    else:
++        bit = torch.randint_like(x_in, 0, bit_width)
++        res = _flip_numpy_float(x_in, bit, nptype, npinttype)
+ 
+     if suppress_invalid:
+-        res[torch.isnan(res)] = 0
+-        res[torch.isinf(res)] = 0
++        res.masked_fill_(~torch.isfinite(res), 0)
+ 
+     return res
+ 
+-def FloatFixedBitFlip(x_in: torch.Tensor, 
+-                    bit: Union[int, Sized], 
+-                    floattype: Optional[Union[np.float16, np.float32, np.float64]] = None,
+-                    suppress_invalid: bool = False):
++def FloatFixedBitFlip(x_in: torch.Tensor,
++                      bit: Union[int, Sized],
++                      floattype: Optional[Union[np.float16, np.float32, np.float64, torch.dtype, str]] = None,
++                      suppress_invalid: bool = False):
+     """Flip specific bit on float values
+     
+     Flip specified bit when regards the values as IEEE-754 float type.
+@@ -166,40 +223,27 @@
+         bit:
+             If `bit` is an integer 0 <= `bit` < float bits, flip on fixed bit.
+ 
+-            If `bit` is a list of integer, the list should have the same length 
+-            as selected tensor values. Then this function flip each corresponding bit.
++            An array of bit indices must contain one index per input element.
++            For bfloat16, bit 15 is the sign, bits 7 through 14 are the exponent,
++            and bits 0 through 6 are the fraction.
+ 
+         floattype: 
+-            Should be one of "float16", "float32", "float64".
+-            if `None`, use the input tensor type, usually is "float32".
++            Use float16, float32, float64, or bfloat16. If None, use the input
++            dtype. An explicit type converts the values before flipping and
++            converts the result back to the input dtype.
+ 
+         suppress_invalid:
+             if `True`, set flipped inf/nan value to 0.
+     """
+     bit_width, nptype, npinttype = _get_float_type(x_in, floattype)
+-
+-    if hasattr(bit, '__len__'):
+-        bit = np.array(bit, dtype=npinttype)
+-        assert len(x_in) == len(bit), f'when `bit` arg is a list, its shape should same as selected value, expect {x_in.shape}, got {bit.shape}'
+-    else:
+-        assert 0 <= bit < bit_width
+-
+-    ones = torch.ones_like(x_in, device='cpu').numpy().astype(npinttype)
+-    bitmask = ones << bit
+-    
+-    np_value = x_in.cpu().numpy()
+-    if nptype != np_value.dtype: 
+-        np_value = np_value.astype(nptype)
+-    np_value.dtype = npinttype # trickly change type
+-
+-    np_value ^= bitmask
+-    np_value.dtype = nptype
+-
+-    res = torch.tensor(np_value, dtype=x_in.dtype, device=x_in.device)
++    bit = _validate_float_bits(x_in, bit, bit_width)
++    if nptype == torch.bfloat16:
++        res = _flip_bfloat16(x_in, bit)
++    else:
++        res = _flip_numpy_float(x_in, bit, nptype, npinttype)
+ 
+     if suppress_invalid:
+-        res[torch.isnan(res)] = 0
+-        res[torch.isinf(res)] = 0
++        res.masked_fill_(~torch.isfinite(res), 0)
+ 
+     return res
+ 
+--- a/mrfi/__init__.py
++++ b/mrfi/__init__.py
+@@ -1,3 +1,3 @@
+-__version__ = '2.0.0'
++__version__ = '2.1.0+bf16.1'
+ 
+ from .mrfi import MRFI, EasyConfig, ConfigTree, add_function, load_package_functions
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,7 +6,7 @@
+ name = "MRFI"
+ authors = [{name="fffasttime", email="fffasttime@outlook.com"}]
+ description = "A multi-resolution DNN fault injection tool"
+-readme = "readme_pypi.md"
++readme = "readme.md"
+ license = {text = "MIT"}
+ keywords = ["PyTorch","reliability","FaultInjection","FaultTolerance"]
+ requires-python = ">=3.7"
+@@ -22,7 +22,7 @@
+     "scipy",
+     "torch>=1.9",
+ ]
+-version = "2.1.0"
++version = "2.1.0+bf16.1"
+ 
+ [tool.setuptools]
+ packages = ["mrfi", "mrfi_dataset"]

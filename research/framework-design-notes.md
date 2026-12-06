@@ -2,6 +2,8 @@
 
 Checked 2026-12-05. This revision expands Section III. The approved Introduction and Related Work are unchanged.
 
+Update on 2026-12-06. The BF16 requirement identified below has now been implemented as a project-local native MRFI patch and validated on CPU and CUDA in both model environments. See `software/mrfi-bf16/` and `research/deployment-status.md`. The notes below retain the original source-check context. Full driving-model injection remains unvalidated.
+
 ## Technical sources
 
 - [SimLingo agent](https://github.com/RenzKa/simlingo/blob/main/team_code/agent_simlingo.py), particularly the driving forward call and controller path. Inputs combine RGB, navigation, and ego state. Route and speed waypoints feed original control and final command logic. Internal BF16 and the FP32 conversion before control are distinct injection representations. Commentary can condition action decoding internally but is not a direct actuator command.

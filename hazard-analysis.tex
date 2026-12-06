@@ -1,0 +1,93 @@
+\subsection{Hazard Identification and Recovery}\label{sec:hazards}
+\input{protocol}
+Figure~\ref{fig:protocol} specifies the planned offline evaluation. At
+each expected simulation frame, the evaluator reads the timestamp, ego
+footprint, pose and speed, actor identifiers and paths, the permitted
+maneuver corridor, and collision events. The footprint follows from the
+vehicle bounding box and pose in world coordinates. Simulator ground
+truth is reserved for scoring. Each frame labels its following
+fixed-step interval, and the dwell clocks use simulation time.
+
+For each actor, the evaluator tests whether its directed lane or
+connector belongs to the forward portion of the ego's reference path.
+The gap \(g\) is the net bumper-to-bumper distance along this path and
+\(v_c=v_{\mathrm{ego},\parallel}-v_{\mathrm{actor},\parallel}\) is the
+signed closing speed from the longitudinal velocity components. A
+positive \(v_c\) indicates closing motion. The constant-velocity
+time-to-collision surrogate is evaluated only for same-path actors with
+\(g>0\) and \(v_c>\epsilon\)~\cite{ssam}. The longitudinal predicate
+is violated when \(g/v_c<\tau_T\). With complete measurements outside
+this domain, the predicate is inapplicable. A missing measurement
+needed to resolve the predicate yields an unknown label.
+
+For the lateral predicate, the scenario route, map geometry, and
+authorized maneuver define the permitted region \(\mathcal{C}(t)\).
+During a permitted lane change, it includes the prescribed transition
+region. The evaluated agent's predicted waypoints cannot redefine
+\(\mathcal{C}(t)\). For ego footprint \(\mathcal{F}(t)\), the excursion is
+\begin{equation}
+e_{\mathrm{lat}}(t)=
+\max_{p\in\mathcal{F}(t)}
+\operatorname{dist}\!\left(p,\mathcal{C}(t)\right).
+\end{equation}
+The distance is zero inside the region. Each outside point is assigned
+to its nearest corridor boundary, using a fixed ordering to break ties.
+A boundary predicate is violated when the maximum distance assigned to
+that boundary exceeds \(d_{\mathrm{lat}}\).
+
+Each predicate and actor or boundary identifier has its own dwell
+clock. The evaluator accumulates time over consecutive violating
+simulation intervals and confirms an event once the clock reaches
+\(T_{\mathrm{on}}\). The rollout hazard flag is the logical OR of
+confirmed events, so short violations by alternating actors cannot
+accumulate toward one confirmation. The confirmed onset is assigned to
+the first violation in that sequence. The confirmation timestamp is
+stored separately to measure detection latency.
+
+For a confirmed event, recovery requires \(T_{\mathrm{rec}}\) of
+continuous, observed safety for the corresponding interaction or
+boundary. Known inapplicability counts as absence of that conflict.
+A violation resets the recovery clock. Safe gaps shorter than
+\(T_{\mathrm{rec}}\) leave the event open. The record stores the first
+and last violating frames, the elapsed span through the last violating
+interval, and the sum of violating intervals. Severity is the minimum
+applicable TTC for a closing conflict or the maximum excursion for a
+lateral event. Global safe recovery requires the full dwell with every
+covered predicate safe or demonstrably inapplicable. Unknown intervals
+count toward neither dwell,
+break continuity, and leave intervening event boundaries unresolved.
+
+CARLA collision events are recorded independently of either predicate
+and its dwell requirement. A terminal collision before confirmed
+recovery is a competing outcome. The recovery time is right-censored
+when the planned window ends with an observed trace and no recovery or
+competing event. Loss of required coverage and other premature
+terminations receive separate labels. Infractions, route progress, and
+task completion are recorded separately from hazards and collisions
+using the available CARLA criteria~\cite{leaderboard}.
+
+The same rules independently score the clean and injected rollouts
+within their common anchored window. Pairing uses the resulting
+rollout outcomes. A confirmed hazard remains observed after recovery or
+a later loss of coverage. A run with neither a confirmed hazard nor
+adequate coverage has an unobserved hazard endpoint. Continuous measures
+and applicability labels support threshold sensitivity analysis.
+Table~\ref{tab:hazard-parameters} lists the parameters fixed before
+confirmatory runs.
+
+\begin{table}[t]
+\centering\small
+\caption{Hazard monitor parameters.}
+\label{tab:hazard-parameters}
+\begin{tabular}{@{}llp{.63\columnwidth}@{}}
+\toprule
+Symbol & Unit & Role\\
+\midrule
+\(\epsilon\) & \(\mathrm{m\,s^{-1}}\) & Minimum closing speed for TTC\\
+\(\tau_T\) & \(\mathrm{s}\) & TTC threshold\\
+\(d_{\mathrm{lat}}\) & \(\mathrm{m}\) & Maximum permitted excursion\\
+\(T_{\mathrm{on}}\) & \(\mathrm{s}\) & Violation dwell for confirmation\\
+\(T_{\mathrm{rec}}\) & \(\mathrm{s}\) & Safe dwell for recovery\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,8 +1,28 @@
 \section{Evaluation}\label{sec:evaluation}
 \subsection{Experimental Setup}
-The primary experiment uses the released SimLingo agent and CARLA 0.9.15.
-We pin the model, simulator, route evaluator, and MRFI revisions before
-the campaign. Trials use a synchronous simulation clock. Each pair shares
+The platform uses CARLA 0.9.15 with SimLingo and its locally cached
+InternVL2-1B components. TransFuser++ provides a second agent that fuses
+RGB and LiDAR features~\cite{biases}. Separate environments avoid dependency
+conflicts. SimLingo uses Python 3.8.18 and PyTorch 2.2.0 with
+FlashAttention 2.7.0.post2. TransFuser++ uses Python 3.10.15 and PyTorch
+2.5.0. Both environments include the MRFI 2.1.0 extension for native BF16
+injection. Source revisions and model assets are recorded with the
+deployment. Bench2Drive, Leaderboard, and ScenarioRunner provide the
+route and scenario infrastructure.
+
+Component checks have verified CARLA RGB rendering, offline SimLingo
+inference, and loading and forward execution of all six installed
+TransFuser++ checkpoints. The latter used zero-valued LiDAR inputs and
+does not establish driving performance. The BF16 extension passes 22
+CPU and GPU test cases in each environment, covering raw-bit mutation,
+input preservation, random flips, legacy precisions, and small-module
+activation and weight hooks. Complete driving rollouts and injection
+within either driving model have not yet been evaluated. The following
+experiments and their outcome tables remain planned.
+
+The primary campaign uses SimLingo. We freeze the model, simulator,
+route evaluator, and injector revisions before the campaign.
+Trials use a synchronous simulation clock. Each pair shares
 the route, initial conditions, traffic seed, weather, and observation window.
 Repeated clean runs quantify baseline variation. For an event-aligned
 trial, the clean run receives a corresponding reference time without altering
@@ -49,15 +69,13 @@ Masking and recovery & Clean and perturbed model outputs evaluated from matched 
  & Command deviation, vehicle deviation, recovery &\\
 Driving conditions & Matched visibility and maneuver conditions, with controller-input interventions
  & Excess risk and downstream tolerance &\\
-Cross-model integration & A second driving agent on a shared scenario subset
+Cross-model integration & SimLingo and TransFuser++ on a shared scenario subset
  & Reuse of adapter interfaces, event logs, and analysis &\\
 Hardware correspondence & Matched operator inputs and lower-level fault observations
  & Error-class coverage and distribution agreement &\\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\input{protocol}
 
 \subsection{Framework Validation}
 We compare predictions and final controls between the original agent and
@@ -178,17 +196,23 @@ fixed. We report both effects by scenario family.
 \input{result-panels}
 
 \subsection{Cross-Agent Reuse}
-A secondary campaign uses a second learned driving agent on a subset of
-shared scenarios. Its adapter defines model-specific hooks, tensor
-selection, and output extraction. The experiment compares which scheduling
-and analysis components remain reusable and repeats the main safety
-measurements on that subset.
+A secondary campaign uses TransFuser++ on a subset of shared scenarios.
+Before driving evaluation, its LiDAR pipeline must receive actual CARLA
+sensor frames with verified timing, coordinates, and preprocessing.
+Its adapter defines model-specific hooks, tensor selection, and output
+extraction. The experiment compares which scheduling and analysis
+components remain reusable and repeats the main safety measurements.
+Clean and injected pairs hold the runtime, checkpoint, numerical precision,
+and sensor configuration fixed within each agent. Cross-agent comparisons
+use common scenarios and scoring rules with explicitly comparable error
+classes. They compare deployed agent configurations rather than isolating
+network architecture from differences in sensing or execution.
 \begin{table}[t]
 \centering\small
 \caption{Cross-agent integration and outcome summary.}
 \label{tab:reuse}
 \begin{tabular}{@{}p{.50\columnwidth}cc@{}}
-\toprule Aspect & SimLingo & Second agent\\ \midrule
+\toprule Aspect & SimLingo & TransFuser++\\ \midrule
 Model-specific adapter scope & &\\
 Verified injection targets & &\\
 Reusable campaign components & &\\

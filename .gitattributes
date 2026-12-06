@@ -1,0 +1,2 @@
+# Unified diff context contains whitespace from the upstream source.
+software/mrfi-bf16/*.patch -whitespace

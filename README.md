@@ -8,11 +8,13 @@ Author: Cheng Liu, North China Electric Power University (liucheng@ncepu.edu.cn)
 
 `main.tex` is the entry point for the IEEE journal draft. It includes `intro.tex`, `relatedwork.tex`, `overview.tex`, `evaluation.tex`, `discussion.tex`, `conclusion.tex`, and `acknowledge.tex`. References are maintained in `refs.bib`. The main architecture illustration is `figures/carla-fi-framework.png`, included by `architecture.tex`. The trial protocol and planned result panels remain LaTeX sources.
 
-Section III specifies the agent adapter, injection lifetime, hardware-effect correspondence, synchronized execution, hazard and recovery predicates, and paired risk accounting. These are design and validation requirements, not a claim that the SimLingo–MRFI integration has been completed. In particular, SimLingo's BF16 tensors require a representation-preserving injection adapter before internal BF16 campaigns can be run.
+Section III specifies the agent adapter, injection lifetime, hardware-effect correspondence, synchronized execution, hazard and recovery predicates, and paired risk accounting. The hazard monitor is detailed in `hazard-analysis.tex` and illustrated by `figures/carla-fi-hazard-workflow.png`. The deployment includes a native BF16 extension to MRFI's existing floating-bit operators, validated on CPU and CUDA in both model environments. Full driving-model injection and complete driving rollouts remain to be validated.
 
-The main illustration was created with built-in image generation. Its final prompt is in [research/framework-figure-prompt.txt](research/framework-figure-prompt.txt), with technical source checks and visual-reference notes in [research/framework-design-notes.md](research/framework-design-notes.md).
+The [MRFI BF16 patch, tests, and validation records](software/mrfi-bf16/README.md) reproduce local package version `2.1.0+bf16.1`. The software deployment and remaining validation stages are summarized in [research/deployment-status.md](research/deployment-status.md).
 
-The evaluation section describes planned experiments. Result cells and plot panels are intentionally blank; the manuscript does not report completed measurements. `CARLA-FI.pdf` is the compiled review copy.
+Both main illustrations were created with built-in image generation. The architecture prompt is in [research/framework-figure-prompt.txt](research/framework-figure-prompt.txt), with technical source checks and visual-reference notes in [research/framework-design-notes.md](research/framework-design-notes.md). The hazard workflow prompt and editing history are in [research/hazard-figure-prompt.txt](research/hazard-figure-prompt.txt).
+
+The evaluation section reports component verification status and describes the planned driving experiments. Driving-result cells and plot panels remain blank. `CARLA-FI.pdf` is the compiled review copy.
 
 The related-work source checks, evaluation boundaries, and search limitations are recorded in [research/related-work-evidence.md](research/related-work-evidence.md). The two subsections cover fault tolerance in AI accelerators and models, followed by fault tolerance and resilience assessment in autonomous driving systems.
 

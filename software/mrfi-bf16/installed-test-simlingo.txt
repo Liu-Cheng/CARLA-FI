@@ -1,0 +1,27 @@
+test_all_16_bits_and_restoration (test_bfloat16.TestBFloat16CPU) ... ok
+test_explicit_floattype_cast_and_output_dtype (test_bfloat16.TestBFloat16CPU) ... ok
+test_invalid_bit_arguments (test_bfloat16.TestBFloat16CPU) ... ok
+test_legacy_precisions_and_input_ownership (test_bfloat16.TestBFloat16CPU) ... ok
+test_mrfi_native_activation_and_golden_run (test_bfloat16.TestBFloat16CPU) ... ok
+test_mrfi_native_weight_and_golden_restoration (test_bfloat16.TestBFloat16CPU) ... ok
+test_non_contiguous_empty_and_scalar (test_bfloat16.TestBFloat16CPU) ... ok
+test_per_element_bit_indices (test_bfloat16.TestBFloat16CPU) ... ok
+test_random_flips_one_bit_per_element_reproducibly (test_bfloat16.TestBFloat16CPU) ... ok
+test_requires_grad_input (test_bfloat16.TestBFloat16CPU) ... ok
+test_suppression_checks_post_flip_representation (test_bfloat16.TestBFloat16CPU) ... ok
+test_all_16_bits_and_restoration (test_bfloat16.TestBFloat16CUDA) ... ok
+test_explicit_floattype_cast_and_output_dtype (test_bfloat16.TestBFloat16CUDA) ... ok
+test_invalid_bit_arguments (test_bfloat16.TestBFloat16CUDA) ... ok
+test_legacy_precisions_and_input_ownership (test_bfloat16.TestBFloat16CUDA) ... ok
+test_mrfi_native_activation_and_golden_run (test_bfloat16.TestBFloat16CUDA) ... ok
+test_mrfi_native_weight_and_golden_restoration (test_bfloat16.TestBFloat16CUDA) ... ok
+test_non_contiguous_empty_and_scalar (test_bfloat16.TestBFloat16CUDA) ... ok
+test_per_element_bit_indices (test_bfloat16.TestBFloat16CUDA) ... ok
+test_random_flips_one_bit_per_element_reproducibly (test_bfloat16.TestBFloat16CUDA) ... ok
+test_requires_grad_input (test_bfloat16.TestBFloat16CUDA) ... ok
+test_suppression_checks_post_flip_representation (test_bfloat16.TestBFloat16CUDA) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.320s
+
+OK

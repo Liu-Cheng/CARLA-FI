@@ -1,0 +1,32 @@
+{
+  "validation_date_local": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "upstream_commit": "f4e0d856148750518a83ac469647b9b0d604afa4",
+  "local_package_version": "2.1.0+bf16.1",
+  "gpu_test_device": "NVIDIA H100 PCIe",
+  "wheel_sha256": "5a0d0c1ebe1087a0cd3323c0da059feb6a233d851be547db32b458b2f11918ca",
+  "error_mode_sha256": "ec9280a4af029d01835bae5174cd2ac033b4312e464222cfa361dad80f10f1bf",
+  "environments": {
+    "simlingo": {
+      "python": "3.8.18",
+      "pytorch": "2.2.0+cu121",
+      "tests": 22,
+      "cpu_tests": 11,
+      "cuda_tests": 11,
+      "failures": 0,
+      "skipped": 0,
+      "pip_check": "passed"
+    },
+    "transfuser": {
+      "python": "3.10.15",
+      "pytorch": "2.5.0+cu124",
+      "tests": 22,
+      "cpu_tests": 11,
+      "cuda_tests": 11,
+      "failures": 0,
+      "skipped": 0,
+      "pip_check": "passed"
+    }
+  },
+  "scope": "Bit-level primitives and small MRFI modules. No driving-model injection or closed-loop safety results."
+}
