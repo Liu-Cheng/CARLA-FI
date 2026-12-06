@@ -1,0 +1,1584 @@
+{
+  "model": "SimLingo / local InternVL2-1B",
+  "scope": "Offline numeric comparison, one CARLA RGB frame with varied speed and navigation context.",
+  "checkpoint": "/home/liucheng/carla-fi/models/simlingo/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt",
+  "checkpoint_sha256": "ec8943723d266ee9f5f56f45d153a163b22616960bfccb741965ea5daa700d28",
+  "checkpoint_dtype_element_counts": {
+    "torch.float16": 1037312512,
+    "torch.float32": 327531648
+  },
+  "image": "/home/liucheng/carla-fi/experiments/carla-smoke-rgb.png",
+  "image_sha256": "cad3eb5c004db080891bb279edc1a13cbd87f649d54d2d4e4a21cdae9256cb1d",
+  "matching": {
+    "seed": 817,
+    "attention": "eager both ways; dtype-specific arithmetic kernels can differ",
+    "autocast": false,
+    "tf32": false,
+    "deterministic_algorithms": "warn_only",
+    "determinism_limitation": "Upstream CUDA placeholder-mask cumsum has no strict deterministic implementation. The script checks bare-forward bitwise repeatability on every input in both dtypes.",
+    "input_dtypes": {
+      "image_preprocess": "float32",
+      "image_at_model": "variant dtype",
+      "ego_speed_and_target": "float32",
+      "token_ids": "int64",
+      "token_masks": "bool"
+    },
+    "commentary": "model-native greedy decoding; different decoded text can condition different paths",
+    "interpretation": "The FP32 run promotes checkpoint values for inference; it is not an FP32 training baseline."
+  },
+  "software": {
+    "torch": "2.2.0+cu121",
+    "mrfi": "2.1.0+bf16.1",
+    "cuda": "12.1"
+  },
+  "gpu": "NVIDIA H100 PCIe",
+  "variants": {
+    "fp32": {
+      "parameter_dtype_element_counts": {
+        "torch.float32": 957195520
+      },
+      "buffer_dtype_element_counts": {
+        "torch.float32": 800
+      },
+      "attention": {
+        "vision_eager_modules": 24,
+        "language_attention_classes": {
+          "Qwen2Attention": 24
+        },
+        "language_config": "eager",
+        "greedy_commentary": true
+      },
+      "bare_repeat": {
+        "context-0": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-1": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-2": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-3": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        }
+      },
+      "mrfi_controls": {
+        "context-0": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-1": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-2": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-3": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        }
+      },
+      "activation_check": {
+        "module_fullname": "wp_encoder.mlp.0",
+        "dtype": "torch.float32",
+        "hit_count": 1,
+        "bit": 0,
+        "matches_native_error_mode": true,
+        "exactly_one_requested_bit_changed": true,
+        "subsequent_disabled": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        }
+      }
+    },
+    "bf16": {
+      "parameter_dtype_element_counts": {
+        "torch.bfloat16": 939599104,
+        "torch.float32": 17596416
+      },
+      "buffer_dtype_element_counts": {
+        "torch.float32": 800
+      },
+      "attention": {
+        "vision_eager_modules": 24,
+        "language_attention_classes": {
+          "Qwen2Attention": 24
+        },
+        "language_config": "eager",
+        "greedy_commentary": true
+      },
+      "bare_repeat": {
+        "context-0": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-1": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-2": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        },
+        "context-3": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        }
+      },
+      "mrfi_controls": {
+        "context-0": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-1": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-2": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        },
+        "context-3": {
+          "disabled": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          },
+          "golden": {
+            "output_bitwise_equal": {
+              "speed_waypoints": true,
+              "route": true
+            },
+            "language_exact_match": true
+          }
+        }
+      },
+      "activation_check": {
+        "module_fullname": "wp_encoder.mlp.0",
+        "dtype": "torch.bfloat16",
+        "hit_count": 1,
+        "bit": 0,
+        "matches_native_error_mode": true,
+        "exactly_one_requested_bit_changed": true,
+        "subsequent_disabled": {
+          "output_bitwise_equal": {
+            "speed_waypoints": true,
+            "route": true
+          },
+          "language_exact_match": true
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "context-0",
+      "speed_mps": 0.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "next_target_point": [
+        20.0,
+        0.0
+      ],
+      "outputs": {
+        "fp32": {
+          "speed_waypoints": [
+            [
+              [
+                -0.017802152782678604,
+                0.02272290177643299
+              ],
+              [
+                -0.014726053923368454,
+                0.02505670115351677
+              ],
+              [
+                -0.006798602640628815,
+                0.021196473389863968
+              ],
+              [
+                0.042150117456912994,
+                0.017672833055257797
+              ],
+              [
+                0.10180886089801788,
+                0.013416633009910583
+              ],
+              [
+                0.1427634060382843,
+                0.01617920584976673
+              ],
+              [
+                0.206210657954216,
+                0.017934780567884445
+              ],
+              [
+                0.30167341232299805,
+                0.03317926824092865
+              ],
+              [
+                0.43088120222091675,
+                0.030382441356778145
+              ],
+              [
+                0.6512474417686462,
+                0.029890261590480804
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.001977663254365325,
+                0.002223401330411434
+              ],
+              [
+                0.9947494268417358,
+                0.04815107583999634
+              ],
+              [
+                1.9975475072860718,
+                0.06634580343961716
+              ],
+              [
+                2.992797374725342,
+                0.08489137887954712
+              ],
+              [
+                3.991034507751465,
+                0.06831725686788559
+              ],
+              [
+                4.996203422546387,
+                0.06622426956892014
+              ],
+              [
+                5.990145206451416,
+                0.06519662588834763
+              ],
+              [
+                6.989204406738281,
+                0.04314415901899338
+              ],
+              [
+                7.987528324127197,
+                0.022576410323381424
+              ],
+              [
+                8.981173515319824,
+                0.01329857762902975
+              ],
+              [
+                9.977181434631348,
+                0.0025497330352663994
+              ],
+              [
+                10.960358619689941,
+                -0.024560075253248215
+              ],
+              [
+                11.962851524353027,
+                -0.05973619222640991
+              ],
+              [
+                12.964239120483398,
+                -0.07770659774541855
+              ],
+              [
+                13.969977378845215,
+                -0.08999140560626984
+              ],
+              [
+                14.972456932067871,
+                -0.10197624564170837
+              ],
+              [
+                15.974003791809082,
+                -0.12108254432678223
+              ],
+              [
+                16.97968101501465,
+                -0.15936210751533508
+              ],
+              [
+                17.96228790283203,
+                -0.1999140977859497
+              ],
+              [
+                18.93136978149414,
+                -0.25948894023895264
+              ]
+            ]
+          ]
+        },
+        "bf16": {
+          "speed_waypoints": [
+            [
+              [
+                -0.0164794921875,
+                0.0179443359375
+              ],
+              [
+                -0.013916015625,
+                0.020751953125
+              ],
+              [
+                -0.007293701171875,
+                0.0159912109375
+              ],
+              [
+                0.040283203125,
+                0.0123291015625
+              ],
+              [
+                0.1025390625,
+                0.00787353515625
+              ],
+              [
+                0.1416015625,
+                0.0098876953125
+              ],
+              [
+                0.2021484375,
+                0.011962890625
+              ],
+              [
+                0.296875,
+                0.027099609375
+              ],
+              [
+                0.421875,
+                0.0250244140625
+              ],
+              [
+                0.625,
+                0.0264892578125
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.00274658203125,
+                0.0021514892578125
+              ],
+              [
+                0.99609375,
+                0.04296875
+              ],
+              [
+                2.0,
+                0.05859375
+              ],
+              [
+                3.0,
+                0.07421875
+              ],
+              [
+                4.0,
+                0.0576171875
+              ],
+              [
+                5.0,
+                0.054931640625
+              ],
+              [
+                6.0,
+                0.052734375
+              ],
+              [
+                7.0,
+                0.03173828125
+              ],
+              [
+                8.0,
+                0.0135498046875
+              ],
+              [
+                9.0,
+                0.0030517578125
+              ],
+              [
+                10.0,
+                -0.0048828125
+              ],
+              [
+                11.0,
+                -0.03173828125
+              ],
+              [
+                12.0,
+                -0.0634765625
+              ],
+              [
+                13.0,
+                -0.07958984375
+              ],
+              [
+                14.0,
+                -0.0888671875
+              ],
+              [
+                15.0,
+                -0.09814453125
+              ],
+              [
+                16.0,
+                -0.115234375
+              ],
+              [
+                17.0,
+                -0.1513671875
+              ],
+              [
+                18.0,
+                -0.19140625
+              ],
+              [
+                19.0,
+                -0.248046875
+              ]
+            ]
+          ]
+        }
+      },
+      "metrics": {
+        "speed_waypoints": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.02624744176864624,
+          "mae": 0.005138926487416029,
+          "rmse": 0.007408816528398578,
+          "relative_l2": 0.03746796724724696,
+          "numerically_exact": false
+        },
+        "route": {
+          "shape": [
+            1,
+            20,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.06863021850585938,
+          "mae": 0.014246698777424172,
+          "rmse": 0.01991675446058687,
+          "relative_l2": 0.002540242060737985,
+          "numerically_exact": false
+        }
+      },
+      "decoded_language": {
+        "fp32": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ],
+        "bf16": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ]
+      },
+      "decoded_language_exact_match": true
+    },
+    {
+      "id": "context-1",
+      "speed_mps": 4.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "next_target_point": [
+        20.0,
+        0.0
+      ],
+      "outputs": {
+        "fp32": {
+          "speed_waypoints": [
+            [
+              [
+                1.1021349430084229,
+                0.13114818930625916
+              ],
+              [
+                2.337125301361084,
+                0.1369113028049469
+              ],
+              [
+                3.803826093673706,
+                0.05301140993833542
+              ],
+              [
+                5.034233093261719,
+                0.015011727809906006
+              ],
+              [
+                6.243016719818115,
+                0.002932935953140259
+              ],
+              [
+                6.9871087074279785,
+                -0.039873071014881134
+              ],
+              [
+                8.862878799438477,
+                -0.0665184035897255
+              ],
+              [
+                10.751836776733398,
+                -0.11523269861936569
+              ],
+              [
+                12.653526306152344,
+                -0.1869850754737854
+              ],
+              [
+                14.386795043945312,
+                -0.30297473073005676
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.0017792002763599157,
+                0.0009009314235299826
+              ],
+              [
+                0.9898742437362671,
+                0.0583065040409565
+              ],
+              [
+                1.9783320426940918,
+                0.10140769183635712
+              ],
+              [
+                2.98184871673584,
+                0.12686991691589355
+              ],
+              [
+                3.97929310798645,
+                0.11135460436344147
+              ],
+              [
+                4.98079776763916,
+                0.10934161394834518
+              ],
+              [
+                5.974279880523682,
+                0.10858063399791718
+              ],
+              [
+                6.969733238220215,
+                0.08925381302833557
+              ],
+              [
+                7.961908340454102,
+                0.067313551902771
+              ],
+              [
+                8.956706047058105,
+                0.06079395115375519
+              ],
+              [
+                9.94801139831543,
+                0.05260239914059639
+              ],
+              [
+                10.932628631591797,
+                0.0008874237537384033
+              ],
+              [
+                11.936225891113281,
+                -0.05004841834306717
+              ],
+              [
+                12.932354927062988,
+                -0.06695889681577682
+              ],
+              [
+                13.936694145202637,
+                -0.07608769834041595
+              ],
+              [
+                14.932906150817871,
+                -0.09065113216638565
+              ],
+              [
+                15.928388595581055,
+                -0.09364831447601318
+              ],
+              [
+                16.93195152282715,
+                -0.09143128991127014
+              ],
+              [
+                17.911142349243164,
+                -0.13027887046337128
+              ],
+              [
+                18.89203643798828,
+                -0.161532461643219
+              ]
+            ]
+          ]
+        },
+        "bf16": {
+          "speed_waypoints": [
+            [
+              [
+                1.1171875,
+                0.1337890625
+              ],
+              [
+                2.34375,
+                0.140625
+              ],
+              [
+                3.8125,
+                0.0634765625
+              ],
+              [
+                5.09375,
+                0.028076171875
+              ],
+              [
+                6.375,
+                0.02001953125
+              ],
+              [
+                7.09375,
+                -0.02197265625
+              ],
+              [
+                9.0,
+                -0.05078125
+              ],
+              [
+                10.9375,
+                -0.0986328125
+              ],
+              [
+                12.8125,
+                -0.16796875
+              ],
+              [
+                14.5625,
+                -0.279296875
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.00244140625,
+                0.000431060791015625
+              ],
+              [
+                0.9921875,
+                0.057861328125
+              ],
+              [
+                1.984375,
+                0.0986328125
+              ],
+              [
+                3.0,
+                0.12255859375
+              ],
+              [
+                4.0,
+                0.10693359375
+              ],
+              [
+                5.0,
+                0.1044921875
+              ],
+              [
+                6.0,
+                0.1025390625
+              ],
+              [
+                7.0,
+                0.0830078125
+              ],
+              [
+                8.0,
+                0.0615234375
+              ],
+              [
+                9.0,
+                0.05419921875
+              ],
+              [
+                10.0,
+                0.047607421875
+              ],
+              [
+                11.0,
+                -0.00439453125
+              ],
+              [
+                12.0,
+                -0.05224609375
+              ],
+              [
+                13.0,
+                -0.06591796875
+              ],
+              [
+                14.0,
+                -0.07421875
+              ],
+              [
+                15.0,
+                -0.0849609375
+              ],
+              [
+                16.0,
+                -0.0869140625
+              ],
+              [
+                17.0,
+                -0.0830078125
+              ],
+              [
+                18.0,
+                -0.1220703125
+              ],
+              [
+                19.0,
+                -0.15234375
+              ]
+            ]
+          ]
+        }
+      },
+      "metrics": {
+        "speed_waypoints": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.18566322326660156,
+          "mae": 0.05629290565848351,
+          "rmse": 0.08498725100800229,
+          "relative_l2": 0.014409652816971204,
+          "numerically_exact": false
+        },
+        "route": {
+          "shape": [
+            1,
+            20,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.10796356201171875,
+          "mae": 0.025442126346752046,
+          "rmse": 0.03884642667801261,
+          "relative_l2": 0.004967642419688562,
+          "numerically_exact": false
+        }
+      },
+      "decoded_language": {
+        "fp32": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ],
+        "bf16": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ]
+      },
+      "decoded_language_exact_match": true
+    },
+    {
+      "id": "context-2",
+      "speed_mps": 8.0,
+      "target_point": [
+        20.0,
+        0.0
+      ],
+      "next_target_point": [
+        40.0,
+        0.0
+      ],
+      "outputs": {
+        "fp32": {
+          "speed_waypoints": [
+            [
+              [
+                2.1344549655914307,
+                0.26835525035858154
+              ],
+              [
+                4.364538192749023,
+                0.31882819533348083
+              ],
+              [
+                6.977420806884766,
+                0.2600184381008148
+              ],
+              [
+                9.506021499633789,
+                0.1677827537059784
+              ],
+              [
+                11.748858451843262,
+                0.1487884670495987
+              ],
+              [
+                13.747886657714844,
+                0.11695607006549835
+              ],
+              [
+                15.807944297790527,
+                0.0856861025094986
+              ],
+              [
+                17.88995361328125,
+                0.04818873107433319
+              ],
+              [
+                19.835491180419922,
+                -0.027420952916145325
+              ],
+              [
+                21.8085880279541,
+                -0.138397678732872
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.0009359482210129499,
+                0.0015310709131881595
+              ],
+              [
+                0.9941994547843933,
+                0.039974622428417206
+              ],
+              [
+                1.9863097667694092,
+                0.10102848708629608
+              ],
+              [
+                2.9713478088378906,
+                0.20849962532520294
+              ],
+              [
+                3.966510057449341,
+                0.2512170076370239
+              ],
+              [
+                4.971236228942871,
+                0.26478779315948486
+              ],
+              [
+                5.969486713409424,
+                0.26621297001838684
+              ],
+              [
+                6.966034889221191,
+                0.27076995372772217
+              ],
+              [
+                7.961625099182129,
+                0.2693815529346466
+              ],
+              [
+                8.96507453918457,
+                0.2587427496910095
+              ],
+              [
+                9.971473693847656,
+                0.2208101600408554
+              ],
+              [
+                10.972832679748535,
+                0.1790088713169098
+              ],
+              [
+                11.975550651550293,
+                0.14114251732826233
+              ],
+              [
+                12.982911109924316,
+                0.08755989372730255
+              ],
+              [
+                13.992754936218262,
+                0.037866897881031036
+              ],
+              [
+                14.987802505493164,
+                -0.029505833983421326
+              ],
+              [
+                15.981932640075684,
+                -0.08362607657909393
+              ],
+              [
+                16.98299789428711,
+                -0.14080706238746643
+              ],
+              [
+                17.979339599609375,
+                -0.1895352452993393
+              ],
+              [
+                18.984031677246094,
+                -0.21838434040546417
+              ]
+            ]
+          ]
+        },
+        "bf16": {
+          "speed_waypoints": [
+            [
+              [
+                2.140625,
+                0.259765625
+              ],
+              [
+                4.375,
+                0.3046875
+              ],
+              [
+                6.9375,
+                0.248046875
+              ],
+              [
+                9.4375,
+                0.158203125
+              ],
+              [
+                11.625,
+                0.1416015625
+              ],
+              [
+                13.5625,
+                0.1044921875
+              ],
+              [
+                15.625,
+                0.0810546875
+              ],
+              [
+                17.625,
+                0.044189453125
+              ],
+              [
+                19.5,
+                -0.032958984375
+              ],
+              [
+                21.375,
+                -0.1513671875
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.00151824951171875,
+                0.00090789794921875
+              ],
+              [
+                0.9921875,
+                0.037109375
+              ],
+              [
+                1.984375,
+                0.09375
+              ],
+              [
+                2.96875,
+                0.1962890625
+              ],
+              [
+                3.96875,
+                0.240234375
+              ],
+              [
+                4.96875,
+                0.251953125
+              ],
+              [
+                5.96875,
+                0.251953125
+              ],
+              [
+                6.96875,
+                0.255859375
+              ],
+              [
+                7.96875,
+                0.25390625
+              ],
+              [
+                9.0,
+                0.2431640625
+              ],
+              [
+                10.0,
+                0.205078125
+              ],
+              [
+                11.0,
+                0.1640625
+              ],
+              [
+                12.0,
+                0.1279296875
+              ],
+              [
+                13.0,
+                0.0751953125
+              ],
+              [
+                14.0,
+                0.0263671875
+              ],
+              [
+                15.0,
+                -0.03857421875
+              ],
+              [
+                16.0,
+                -0.0888671875
+              ],
+              [
+                17.0,
+                -0.142578125
+              ],
+              [
+                18.0,
+                -0.1875
+              ],
+              [
+                19.0,
+                -0.21484375
+              ]
+            ]
+          ]
+        }
+      },
+      "metrics": {
+        "speed_waypoints": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.43358802795410156,
+          "mae": 0.0871183454990387,
+          "rmse": 0.15187488411741035,
+          "relative_l2": 0.01546433641220919,
+          "numerically_exact": false
+        },
+        "route": {
+          "shape": [
+            1,
+            20,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.03492546081542969,
+          "mae": 0.011053972694207914,
+          "rmse": 0.013882320206089606,
+          "relative_l2": 0.0017692913278975898,
+          "numerically_exact": false
+        }
+      },
+      "decoded_language": {
+        "fp32": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ],
+        "bf16": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ]
+      },
+      "decoded_language_exact_match": true
+    },
+    {
+      "id": "context-3",
+      "speed_mps": 12.0,
+      "target_point": [
+        20.0,
+        3.0
+      ],
+      "next_target_point": [
+        40.0,
+        6.0
+      ],
+      "outputs": {
+        "fp32": {
+          "speed_waypoints": [
+            [
+              [
+                3.1311073303222656,
+                0.5063382387161255
+              ],
+              [
+                6.021535873413086,
+                0.9051000475883484
+              ],
+              [
+                9.193939208984375,
+                1.3202680349349976
+              ],
+              [
+                11.979463577270508,
+                1.6506611108779907
+              ],
+              [
+                14.990379333496094,
+                1.904848337173462
+              ],
+              [
+                17.543642044067383,
+                2.200894832611084
+              ],
+              [
+                19.914081573486328,
+                2.4815871715545654
+              ],
+              [
+                22.5225887298584,
+                2.803131103515625
+              ],
+              [
+                25.20891571044922,
+                3.214874267578125
+              ],
+              [
+                27.63763427734375,
+                3.5878095626831055
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.0024676944594830275,
+                0.002595142927020788
+              ],
+              [
+                0.9905266761779785,
+                0.03874080255627632
+              ],
+              [
+                1.976536512374878,
+                0.09480352699756622
+              ],
+              [
+                2.9407403469085693,
+                0.25107139348983765
+              ],
+              [
+                3.8987488746643066,
+                0.43381020426750183
+              ],
+              [
+                4.872801780700684,
+                0.6084102988243103
+              ],
+              [
+                5.86052131652832,
+                0.7313125729560852
+              ],
+              [
+                6.841787815093994,
+                0.8771375417709351
+              ],
+              [
+                7.820611000061035,
+                1.0195876359939575
+              ],
+              [
+                8.795104026794434,
+                1.1628955602645874
+              ],
+              [
+                9.779343605041504,
+                1.2856173515319824
+              ],
+              [
+                10.753020286560059,
+                1.403907060623169
+              ],
+              [
+                11.74413013458252,
+                1.480254054069519
+              ],
+              [
+                12.734760284423828,
+                1.5746110677719116
+              ],
+              [
+                13.727741241455078,
+                1.6838650703430176
+              ],
+              [
+                14.718183517456055,
+                1.7691524028778076
+              ],
+              [
+                15.697086334228516,
+                1.8922443389892578
+              ],
+              [
+                16.679460525512695,
+                2.011021614074707
+              ],
+              [
+                17.66404914855957,
+                2.1542603969573975
+              ],
+              [
+                18.641971588134766,
+                2.256659746170044
+              ]
+            ]
+          ]
+        },
+        "bf16": {
+          "speed_waypoints": [
+            [
+              [
+                3.140625,
+                0.5078125
+              ],
+              [
+                6.0,
+                0.9140625
+              ],
+              [
+                9.1875,
+                1.3203125
+              ],
+              [
+                12.0625,
+                1.640625
+              ],
+              [
+                15.1875,
+                1.890625
+              ],
+              [
+                17.75,
+                2.171875
+              ],
+              [
+                20.125,
+                2.4375
+              ],
+              [
+                22.75,
+                2.734375
+              ],
+              [
+                25.5,
+                3.125
+              ],
+              [
+                28.0,
+                3.515625
+              ]
+            ]
+          ],
+          "route": [
+            [
+              [
+                0.002777099609375,
+                0.0022430419921875
+              ],
+              [
+                0.9921875,
+                0.033935546875
+              ],
+              [
+                1.984375,
+                0.08837890625
+              ],
+              [
+                2.953125,
+                0.244140625
+              ],
+              [
+                3.90625,
+                0.4296875
+              ],
+              [
+                4.875,
+                0.609375
+              ],
+              [
+                5.875,
+                0.734375
+              ],
+              [
+                6.84375,
+                0.8828125
+              ],
+              [
+                7.8125,
+                1.0234375
+              ],
+              [
+                8.8125,
+                1.171875
+              ],
+              [
+                9.8125,
+                1.296875
+              ],
+              [
+                10.8125,
+                1.4140625
+              ],
+              [
+                11.8125,
+                1.4921875
+              ],
+              [
+                12.8125,
+                1.5859375
+              ],
+              [
+                13.8125,
+                1.703125
+              ],
+              [
+                14.8125,
+                1.7890625
+              ],
+              [
+                15.8125,
+                1.921875
+              ],
+              [
+                16.75,
+                2.046875
+              ],
+              [
+                17.75,
+                2.1875
+              ],
+              [
+                18.75,
+                2.296875
+              ]
+            ]
+          ]
+        }
+      },
+      "metrics": {
+        "speed_waypoints": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.36236572265625,
+          "mae": 0.09772250354290009,
+          "rmse": 0.14532020798455925,
+          "relative_l2": 0.011559235437730733,
+          "numerically_exact": false
+        },
+        "route": {
+          "shape": [
+            1,
+            20,
+            2
+          ],
+          "fp32_output_dtype": "torch.float32",
+          "bf16_output_dtype": "torch.bfloat16",
+          "max_abs": 0.11541366577148438,
+          "mae": 0.02848856567288749,
+          "rmse": 0.04360911651581589,
+          "relative_l2": 0.005619759817349462,
+          "numerically_exact": false
+        }
+      },
+      "decoded_language": {
+        "fp32": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ],
+        "bf16": [
+          "Ignore instruction as it leads to a crash. Waypoints:"
+        ]
+      },
+      "decoded_language_exact_match": true
+    }
+  ],
+  "aggregate": {
+    "speed_waypoints": {
+      "shape": [
+        4,
+        10,
+        2
+      ],
+      "fp32_output_dtype": "torch.float32",
+      "bf16_output_dtype": "torch.bfloat16",
+      "max_abs": 0.43358802795410156,
+      "mae": 0.06156817029695958,
+      "rmse": 0.11342582011010659,
+      "relative_l2": 0.01333669168944499,
+      "numerically_exact": false
+    },
+    "route": {
+      "shape": [
+        4,
+        20,
+        2
+      ],
+      "fp32_output_dtype": "torch.float32",
+      "bf16_output_dtype": "torch.bfloat16",
+      "max_abs": 0.11541366577148438,
+      "mae": 0.019807840872817905,
+      "rmse": 0.03162355068413384,
+      "relative_l2": 0.004045625777684989,
+      "numerically_exact": false
+    }
+  },
+  "decoded_language_exact_match": {
+    "matching": 4,
+    "compared": 4,
+    "rate": 1.0
+  },
+  "bare_repeats_passed": true,
+  "mrfi_controls_passed": true,
+  "activation_checks_passed": true
+}

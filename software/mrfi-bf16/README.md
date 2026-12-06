@@ -32,4 +32,6 @@ Coverage includes all 16 BF16 bit positions, signed zero, subnormal values, infi
 
 The implementation also fixes an input-aliasing problem in the prior CPU NumPy path by copying the numerical buffer before mutation. Float bit injection is nondifferentiable and returns detached results.
 
+Additional offline validation on SimLingo and TransFuser++ is available in [model-validation](model-validation/README.md). It compares FP32 with BF16 configurations, verifies same-precision MRFI transparency, and inspects actual internal activation bit flips. It does not measure closed-loop driving safety.
+
 The patch is derived from MRFI under the MIT license reproduced in `LICENSE.MRFI`. Test code and validation records are included for reproducing this project modification.

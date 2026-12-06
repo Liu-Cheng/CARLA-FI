@@ -1,0 +1,52 @@
+{
+  "test_date": "2026-12-06",
+  "scope": "One shared real CARLA image with constructed navigation/ego-state inputs. Offline agreement only.",
+  "simlingo": {
+    "case_count": 4,
+    "positions": {
+      "route": {
+        "points": 80,
+        "mean_displacement_m": 0.03340930322295642,
+        "max_displacement_m": 0.11915657899900207,
+        "coordinate_mae_m": 0.019807840872817905,
+        "coordinate_rmse_m": 0.03162355068413384,
+        "relative_l2": 0.004045625777684989
+      },
+      "speed_waypoints": {
+        "points": 40,
+        "mean_displacement_m": 0.11017571682692276,
+        "max_displacement_m": 0.43378195691244165,
+        "coordinate_mae_m": 0.06156817029695958,
+        "coordinate_rmse_m": 0.11342582011010659,
+        "relative_l2": 0.01333669168944499
+      }
+    },
+    "language_match": {
+      "matching": 4,
+      "compared": 4,
+      "rate": 1.0
+    },
+    "wrapper_controls_passed": 16,
+    "wrapper_controls_total": 16,
+    "bare_repeats_passed": true,
+    "activation_checks_passed": true
+  },
+  "transfuser": {
+    "case_count": 12,
+    "checkpoints": {
+      "points": 120,
+      "mean_displacement_m": 0.01653922028442774,
+      "max_displacement_m": 0.08379316657744076,
+      "coordinate_mae_m": 0.010464164280953507,
+      "coordinate_rmse_m": 0.01606773903757034,
+      "relative_l2": 0.0030845180847044584
+    },
+    "speed_top1_matches": 12,
+    "brake_gate_matches": 12,
+    "speed_probability_max_abs": 0.03519308567047119,
+    "wrapper_controls_passed": 48,
+    "wrapper_controls_total": 48,
+    "bare_repeats_passed": true,
+    "activation_check_passed": true
+  }
+}

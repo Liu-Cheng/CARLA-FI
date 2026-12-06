@@ -1,0 +1,3986 @@
+{
+  "model": "TransFuser++ single checkpoint, all_towns/model_0030_0.pth",
+  "scope": "Offline numerical comparison on one real CARLA RGB image, six constructed driving contexts, and zero/synthetic LiDAR. Not an ensemble or driving-performance measurement.",
+  "precision": {
+    "reference": "FP32 weights and inputs, autocast disabled, TF32 disabled",
+    "comparison": "Same FP32 weights and inputs under CUDA BF16 autocast; FP32 operations retained as chosen by PyTorch"
+  },
+  "checkpoint_source_dtypes": {
+    "torch.float32": 120788595,
+    "torch.int64": 137
+  },
+  "environment": {
+    "python": "3.10.15 (main, Oct  3 2024, 07:27:34) [GCC 11.2.0]",
+    "torch": "2.5.0+cu124",
+    "mrfi": "2.1.0+bf16.1",
+    "gpu": "NVIDIA H100 PCIe"
+  },
+  "image_sha256": "cad3eb5c004db080891bb279edc1a13cbd87f649d54d2d4e4a21cdae9256cb1d",
+  "backend_policy": "deterministic algorithms with warn_only for unsupported CUDA cumsum, MHA fastpath disabled, SDPA math only, TF32 disabled; bare-model repeats audited",
+  "case_count": 12,
+  "cases": [
+    {
+      "id": "zero-0",
+      "lidar_kind": "zero",
+      "speed_mps": 0.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.1278548240661621,
+          "mae": 0.042893558740615845,
+          "rmse": 0.0627198734011856,
+          "relative_l2": 0.01184087930446103,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.010523557662963867,
+          "mae": 0.004231269657611847,
+          "rmse": 0.004966868367365787,
+          "relative_l2": 0.0009325493423134361,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.006786069367080927,
+      "checkpoints_max_displacement_m": 0.010685615241527557,
+      "checkpoints_final_displacement_m": 0.010685615241527557,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.002500046044588089,
+      "speed_prob_total_variation": 0.0025001042522490025,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            3.5914418697357178,
+            1.161207675933838,
+            -7.60471248626709,
+            4.941852569580078,
+            -5.502871990203857,
+            -6.587630748748779,
+            -2.4208312034606934,
+            -6.958254337310791
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.4910638332366943,
+              -0.2883436381816864
+            ],
+            [
+              3.497990131378174,
+              -0.2847723066806793
+            ],
+            [
+              4.4908037185668945,
+              -0.2779462933540344
+            ],
+            [
+              5.484627723693848,
+              -0.23701903223991394
+            ],
+            [
+              6.4781036376953125,
+              -0.19105246663093567
+            ],
+            [
+              7.469606399536133,
+              -0.14848008751869202
+            ],
+            [
+              8.461271286010742,
+              -0.1373690664768219
+            ],
+            [
+              9.452132225036621,
+              -0.17246410250663757
+            ],
+            [
+              10.439600944519043,
+              -0.23859262466430664
+            ],
+            [
+              11.419822692871094,
+              -0.3238041400909424
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            3.578125,
+            1.2890625,
+            -7.5625,
+            4.9375,
+            -5.53125,
+            -6.59375,
+            -2.53125,
+            -6.96875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.484375,
+              -0.283203125
+            ],
+            [
+              3.4921875,
+              -0.28232574462890625
+            ],
+            [
+              4.484375,
+              -0.27634429931640625
+            ],
+            [
+              5.48046875,
+              -0.23703765869140625
+            ],
+            [
+              6.47265625,
+              -0.19162750244140625
+            ],
+            [
+              7.46484375,
+              -0.14987945556640625
+            ],
+            [
+              8.45703125,
+              -0.14145660400390625
+            ],
+            [
+              9.44921875,
+              -0.17905426025390625
+            ],
+            [
+              10.4375,
+              -0.24643707275390625
+            ],
+            [
+              11.41796875,
+              -0.33432769775390625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zero-1",
+      "lidar_kind": "zero",
+      "speed_mps": 4.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.09432005882263184,
+          "mae": 0.044793929904699326,
+          "rmse": 0.05104072802474987,
+          "relative_l2": 0.009329484704795471,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.010900318622589111,
+          "mae": 0.0041586577892303465,
+          "rmse": 0.005020661723953249,
+          "relative_l2": 0.0009417138457310641,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.006853708531707525,
+      "checkpoints_max_displacement_m": 0.010901552625000477,
+      "checkpoints_final_displacement_m": 0.010901552625000477,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.011225104331970215,
+      "speed_prob_total_variation": 0.011238078586757183,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -0.6293092370033264,
+            2.124429941177368,
+            0.3072640597820282,
+            4.639564514160156,
+            -7.068172931671143,
+            -7.730350017547607,
+            -3.351316213607788,
+            -9.590023040771484
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.48856782913208,
+              -0.27743902802467346
+            ],
+            [
+              3.497824192047119,
+              -0.2743934988975525
+            ],
+            [
+              4.490904331207275,
+              -0.27062392234802246
+            ],
+            [
+              5.485809326171875,
+              -0.23350125551223755
+            ],
+            [
+              6.4805684089660645,
+              -0.18986138701438904
+            ],
+            [
+              7.474128723144531,
+              -0.14635074138641357
+            ],
+            [
+              8.466952323913574,
+              -0.12885300815105438
+            ],
+            [
+              9.462230682373047,
+              -0.15194740891456604
+            ],
+            [
+              10.455094337463379,
+              -0.20368830859661102
+            ],
+            [
+              11.441242218017578,
+              -0.27428263425827026
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -0.6640625,
+            2.21875,
+            0.37109375,
+            4.59375,
+            -7.09375,
+            -7.71875,
+            -3.40625,
+            -9.5625
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.484375,
+              -0.2734375
+            ],
+            [
+              3.4921875,
+              -0.2741813659667969
+            ],
+            [
+              4.484375,
+              -0.2724266052246094
+            ],
+            [
+              5.48046875,
+              -0.23556137084960938
+            ],
+            [
+              6.4765625,
+              -0.19259262084960938
+            ],
+            [
+              7.46875,
+              -0.14913558959960938
+            ],
+            [
+              8.46484375,
+              -0.13393783569335938
+            ],
+            [
+              9.4609375,
+              -0.15969467163085938
+            ],
+            [
+              10.453125,
+              -0.21291732788085938
+            ],
+            [
+              11.44140625,
+              -0.2851829528808594
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zero-2",
+      "lidar_kind": "zero",
+      "speed_mps": 8.0,
+      "target_point": [
+        20.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04820895195007324,
+          "mae": 0.015970379114151,
+          "rmse": 0.021065809330778586,
+          "relative_l2": 0.0031022445355766053,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.0574488639831543,
+          "mae": 0.024735862016677858,
+          "rmse": 0.0288422001193022,
+          "relative_l2": 0.0053959958966999745,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.03740245848894119,
+      "checkpoints_max_displacement_m": 0.05930708348751068,
+      "checkpoints_final_displacement_m": 0.05930708348751068,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.0007545948028564453,
+      "speed_prob_total_variation": 0.0007547177956439555,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -5.694107532501221,
+            -2.2044589519500732,
+            5.431000709533691,
+            6.7480010986328125,
+            -5.860018253326416,
+            -8.134971618652344,
+            -5.586053371429443,
+            -11.173736572265625
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.4895243644714355,
+              -0.3352692425251007
+            ],
+            [
+              3.4763054847717285,
+              -0.366533488035202
+            ],
+            [
+              4.473298072814941,
+              -0.38949689269065857
+            ],
+            [
+              5.475139617919922,
+              -0.39545467495918274
+            ],
+            [
+              6.477561950683594,
+              -0.3966258764266968
+            ],
+            [
+              7.48049259185791,
+              -0.38869601488113403
+            ],
+            [
+              8.482210159301758,
+              -0.37587523460388184
+            ],
+            [
+              9.484299659729004,
+              -0.36125195026397705
+            ],
+            [
+              10.485795974731445,
+              -0.3466877341270447
+            ],
+            [
+              11.489176750183105,
+              -0.3311314582824707
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -5.71875,
+            -2.15625,
+            5.4375,
+            6.75,
+            -5.875,
+            -8.125,
+            -5.59375,
+            -11.1875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5,
+              -0.337890625
+            ],
+            [
+              3.48828125,
+              -0.376708984375
+            ],
+            [
+              4.48828125,
+              -0.4031982421875
+            ],
+            [
+              5.49609375,
+              -0.4200439453125
+            ],
+            [
+              6.49609375,
+              -0.4287109375
+            ],
+            [
+              7.50390625,
+              -0.42474365234375
+            ],
+            [
+              8.50390625,
+              -0.420196533203125
+            ],
+            [
+              9.50390625,
+              -0.408966064453125
+            ],
+            [
+              10.50390625,
+              -0.398223876953125
+            ],
+            [
+              11.50390625,
+              -0.388580322265625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zero-3",
+      "lidar_kind": "zero",
+      "speed_mps": 12.0,
+      "target_point": [
+        20.0,
+        3.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.06284618377685547,
+          "mae": 0.01531103253364563,
+          "rmse": 0.024444482425822183,
+          "relative_l2": 0.004052205059628431,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.040228694677352905,
+          "mae": 0.014479406177997589,
+          "rmse": 0.017770522715151196,
+          "relative_l2": 0.0033294398619380817,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.021937284618616104,
+      "checkpoints_max_displacement_m": 0.04431990534067154,
+      "checkpoints_final_displacement_m": 0.04431990534067154,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 2.2113323211669922e-05,
+      "speed_prob_total_variation": 2.211941136920359e-05,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -6.940107345581055,
+            -7.3440961837768555,
+            1.6983294486999512,
+            7.395238399505615,
+            -2.5170586109161377,
+            -4.466672897338867,
+            -4.246531009674072,
+            -9.333990097045898
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.4789645671844482,
+              -0.3375071883201599
+            ],
+            [
+              3.470932960510254,
+              -0.3339729905128479
+            ],
+            [
+              4.465820789337158,
+              -0.3131735026836395
+            ],
+            [
+              5.465185642242432,
+              -0.2556590735912323
+            ],
+            [
+              6.465616226196289,
+              -0.17804740369319916
+            ],
+            [
+              7.4673285484313965,
+              -0.0799441933631897
+            ],
+            [
+              8.469078063964844,
+              0.034790053963661194
+            ],
+            [
+              9.473834037780762,
+              0.16248759627342224
+            ],
+            [
+              10.481526374816895,
+              0.3029116988182068
+            ],
+            [
+              11.493120193481445,
+              0.4537266194820404
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -6.9375,
+            -7.28125,
+            1.703125,
+            7.40625,
+            -2.53125,
+            -4.46875,
+            -4.25,
+            -9.3125
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.484375,
+              -0.337890625
+            ],
+            [
+              3.4765625,
+              -0.3406524658203125
+            ],
+            [
+              4.47265625,
+              -0.3223419189453125
+            ],
+            [
+              5.47265625,
+              -0.2681427001953125
+            ],
+            [
+              6.47265625,
+              -0.1949005126953125
+            ],
+            [
+              7.47265625,
+              -0.0987091064453125
+            ],
+            [
+              8.48046875,
+              0.0096893310546875
+            ],
+            [
+              9.48828125,
+              0.1332244873046875
+            ],
+            [
+              10.49609375,
+              0.2689666748046875
+            ],
+            [
+              11.51171875,
+              0.4134979248046875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zero-4",
+      "lidar_kind": "zero",
+      "speed_mps": 8.0,
+      "target_point": [
+        10.0,
+        -3.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04820895195007324,
+          "mae": 0.015970379114151,
+          "rmse": 0.021065809330778586,
+          "relative_l2": 0.0031022445355766053,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.026668310165405273,
+          "mae": 0.007155558466911316,
+          "rmse": 0.010881373655697123,
+          "relative_l2": 0.0020659107268803387,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.013211610727012157,
+      "checkpoints_max_displacement_m": 0.02677861601114273,
+      "checkpoints_final_displacement_m": 0.02677861601114273,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.0007545948028564453,
+      "speed_prob_total_variation": 0.0007547177956439555,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -5.694107532501221,
+            -2.2044589519500732,
+            5.431000709533691,
+            6.7480010986328125,
+            -5.860018253326416,
+            -8.134971618652344,
+            -5.586053371429443,
+            -11.173736572265625
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.470304012298584,
+              -0.36128687858581543
+            ],
+            [
+              3.4600839614868164,
+              -0.5037208795547485
+            ],
+            [
+              4.427358150482178,
+              -0.7030913829803467
+            ],
+            [
+              5.3827033042907715,
+              -0.9379064440727234
+            ],
+            [
+              6.324667930603027,
+              -1.2254793643951416
+            ],
+            [
+              7.250814437866211,
+              -1.5543897151947021
+            ],
+            [
+              8.157684326171875,
+              -1.9097537994384766
+            ],
+            [
+              9.058128356933594,
+              -2.2780606746673584
+            ],
+            [
+              9.950316429138184,
+              -2.645263910293579
+            ],
+            [
+              10.83741569519043,
+              -3.0094645023345947
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -5.71875,
+            -2.15625,
+            5.4375,
+            6.75,
+            -5.875,
+            -8.125,
+            -5.59375,
+            -11.1875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.46875,
+              -0.361328125
+            ],
+            [
+              3.45703125,
+              -0.505859375
+            ],
+            [
+              4.42578125,
+              -0.708984375
+            ],
+            [
+              5.3828125,
+              -0.9462890625
+            ],
+            [
+              6.32421875,
+              -1.2373046875
+            ],
+            [
+              7.25,
+              -1.5693359375
+            ],
+            [
+              8.15625,
+              -1.9267578125
+            ],
+            [
+              9.05859375,
+              -2.2978515625
+            ],
+            [
+              9.953125,
+              -2.6669921875
+            ],
+            [
+              10.83984375,
+              -3.0361328125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zero-5",
+      "lidar_kind": "zero",
+      "speed_mps": 2.0,
+      "target_point": [
+        5.0,
+        2.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.08423423767089844,
+          "mae": 0.034871906042099,
+          "rmse": 0.04470642598982872,
+          "relative_l2": 0.008477342512960362,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.01542210578918457,
+          "mae": 0.004081664234399795,
+          "rmse": 0.0056772052146958785,
+          "relative_l2": 0.0012348442475709615,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.5747222900390625,
+          "mae": 0.04518409301565073,
+          "rmse": 0.06193862462369749,
+          "relative_l2": 0.007219227708965937,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.40263938903808594,
+          "mae": 0.02194997135248529,
+          "rmse": 0.04927382354283833,
+          "relative_l2": 0.008791813478227307,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22476983070373535,
+          "mae": 0.0009773031062915531,
+          "rmse": 0.0027836787676930523,
+          "relative_l2": 0.004163490450469557,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0015804991126060486,
+          "mae": 9.732086313393322e-06,
+          "rmse": 5.112871409615402e-05,
+          "relative_l2": 0.050040026353943244,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.14310181140899658,
+          "mae": 0.00988096383116499,
+          "rmse": 0.01574262409003949,
+          "relative_l2": 0.009786140632459542,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.04358571767807007,
+          "mae": 0.004865041547418514,
+          "rmse": 0.0067247257832759475,
+          "relative_l2": 0.012014304856655417,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.8907318115234375,
+          "mae": 0.10787059110652801,
+          "rmse": 0.1413451382646116,
+          "relative_l2": 0.016729532930903533,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.02366287261247635,
+          "mae": 0.002195859638732145,
+          "rmse": 0.003384961892368376,
+          "relative_l2": 0.06751573905847866,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.006673872470855713,
+      "checkpoints_max_displacement_m": 0.01550768781453371,
+      "checkpoints_final_displacement_m": 0.01550768781453371,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.0077402591705322266,
+      "speed_prob_total_variation": 0.007771531119942665,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            2.2135708332061768,
+            2.1159937381744385,
+            -3.686533212661743,
+            4.715115547180176,
+            -6.540480136871338,
+            -7.3374409675598145,
+            -2.7595157623291016,
+            -8.547452926635742
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.1873514652252197,
+              -0.15569157898426056
+            ],
+            [
+              3.1899702548980713,
+              0.08014145493507385
+            ],
+            [
+              4.060342311859131,
+              0.4248950779438019
+            ],
+            [
+              4.850503921508789,
+              0.8176125884056091
+            ],
+            [
+              5.598369598388672,
+              1.202808141708374
+            ],
+            [
+              6.321847438812256,
+              1.5582425594329834
+            ],
+            [
+              7.068521022796631,
+              1.840038776397705
+            ],
+            [
+              7.836041450500488,
+              2.061215877532959
+            ],
+            [
+              8.606827735900879,
+              2.2498409748077393
+            ],
+            [
+              9.365560531616211,
+              2.4187424182891846
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            2.21875,
+            2.1875,
+            -3.671875,
+            4.6875,
+            -6.5625,
+            -7.34375,
+            -2.84375,
+            -8.5
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.1875,
+              -0.1513671875
+            ],
+            [
+              3.1875,
+              0.0830078125
+            ],
+            [
+              4.05859375,
+              0.4267578125
+            ],
+            [
+              4.8515625,
+              0.8173828125
+            ],
+            [
+              5.6015625,
+              1.2001953125
+            ],
+            [
+              6.32421875,
+              1.5537109375
+            ],
+            [
+              7.0703125,
+              1.8330078125
+            ],
+            [
+              7.83984375,
+              2.0517578125
+            ],
+            [
+              8.609375,
+              2.2373046875
+            ],
+            [
+              9.3671875,
+              2.4033203125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-0",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 0.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.15119463205337524,
+          "mae": 0.08086735755205154,
+          "rmse": 0.09144161742901258,
+          "relative_l2": 0.017841017010426955,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.017065048217773438,
+          "mae": 0.00846786443144083,
+          "rmse": 0.010027698912397236,
+          "relative_l2": 0.0018868665479564398,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.013669399544596672,
+      "checkpoints_max_displacement_m": 0.01783049665391445,
+      "checkpoints_final_displacement_m": 0.016832925379276276,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.03519308567047119,
+      "speed_prob_total_variation": 0.035195667296648026,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            3.4157044887542725,
+            0.7941178679466248,
+            -6.9466447830200195,
+            4.976258754730225,
+            -6.3629231452941895,
+            -5.294404029846191,
+            -3.6937286853790283,
+            -6.532734394073486
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5079329013824463,
+              -0.14042845368385315
+            ],
+            [
+              3.5035529136657715,
+              -0.10389788448810577
+            ],
+            [
+              4.486624240875244,
+              -0.09626732766628265
+            ],
+            [
+              5.472838401794434,
+              -0.06508587300777435
+            ],
+            [
+              6.462191581726074,
+              -0.035638030618429184
+            ],
+            [
+              7.450326919555664,
+              -0.005718819797039032
+            ],
+            [
+              8.439966201782227,
+              0.005679156631231308
+            ],
+            [
+              9.432572364807129,
+              -0.018055174499750137
+            ],
+            [
+              10.422269821166992,
+              -0.06677432358264923
+            ],
+            [
+              11.40445613861084,
+              -0.12890876829624176
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            3.53125,
+            0.9453125,
+            -7.0,
+            4.875,
+            -6.46875,
+            -5.3125,
+            -3.765625,
+            -6.5625
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.515625,
+              -0.138671875
+            ],
+            [
+              3.51171875,
+              -0.102294921875
+            ],
+            [
+              4.49609375,
+              -0.094573974609375
+            ],
+            [
+              5.484375,
+              -0.064422607421875
+            ],
+            [
+              6.4765625,
+              -0.037322998046875
+            ],
+            [
+              7.46484375,
+              -0.010101318359375
+            ],
+            [
+              8.45703125,
+              0.000946044921875
+            ],
+            [
+              9.44921875,
+              -0.024444580078125
+            ],
+            [
+              10.4375,
+              -0.074981689453125
+            ],
+            [
+              11.41796875,
+              -0.138946533203125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-1",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 4.0,
+      "target_point": [
+        10.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.21983158588409424,
+          "mae": 0.11252869665622711,
+          "rmse": 0.12497963779304291,
+          "relative_l2": 0.023619098992745283,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.01487792283296585,
+          "mae": 0.007500197179615498,
+          "rmse": 0.008458157515297673,
+          "relative_l2": 0.001589471596565256,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.011152291670441628,
+      "checkpoints_max_displacement_m": 0.017873940989375114,
+      "checkpoints_final_displacement_m": 0.017873940989375114,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.031746089458465576,
+      "speed_prob_total_variation": 0.03174605593085289,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -0.9397419095039368,
+            1.9051684141159058,
+            0.5337079167366028,
+            4.609182834625244,
+            -7.889586925506592,
+            -5.8944902420043945,
+            -4.961431980133057,
+            -8.737747192382812
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5040204524993896,
+              -0.13291308283805847
+            ],
+            [
+              3.5052547454833984,
+              -0.10242415219545364
+            ],
+            [
+              4.491785526275635,
+              -0.09747351706027985
+            ],
+            [
+              5.4818196296691895,
+              -0.06916877627372742
+            ],
+            [
+              6.474420547485352,
+              -0.03897568956017494
+            ],
+            [
+              7.466238498687744,
+              -0.0050958916544914246
+            ],
+            [
+              8.455148696899414,
+              0.016726519912481308
+            ],
+            [
+              9.446867942810059,
+              0.01209745742380619
+            ],
+            [
+              10.434216499328613,
+              -0.01226513646543026
+            ],
+            [
+              11.412249565124512,
+              -0.04890381544828415
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -0.84375,
+            2.125,
+            0.6484375,
+            4.4375,
+            -8.0,
+            -5.96875,
+            -5.0,
+            -8.8125
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5,
+              -0.1328125
+            ],
+            [
+              3.5,
+              -0.1036376953125
+            ],
+            [
+              4.484375,
+              -0.09906005859375
+            ],
+            [
+              5.47265625,
+              -0.07244873046875
+            ],
+            [
+              6.46484375,
+              -0.04425048828125
+            ],
+            [
+              7.45703125,
+              -0.01202392578125
+            ],
+            [
+              8.4453125,
+              0.00689697265625
+            ],
+            [
+              9.4375,
+              0.00103759765625
+            ],
+            [
+              10.42578125,
+              -0.02593994140625
+            ],
+            [
+              11.40234375,
+              -0.06378173828125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-2",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 8.0,
+      "target_point": [
+        20.0,
+        0.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11879122257232666,
+          "mae": 0.03823728859424591,
+          "rmse": 0.05275727619128296,
+          "relative_l2": 0.007857391968770914,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.08220885694026947,
+          "mae": 0.025662939995527267,
+          "rmse": 0.03427564813458383,
+          "relative_l2": 0.006428864206658092,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.041419435292482376,
+      "checkpoints_max_displacement_m": 0.08379317075014114,
+      "checkpoints_final_displacement_m": 0.08379317075014114,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.008053779602050781,
+      "speed_prob_total_variation": 0.0080537935718894,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -5.560404300689697,
+            -1.9391037225723267,
+            5.614010334014893,
+            6.751005172729492,
+            -6.884558200836182,
+            -6.784133434295654,
+            -7.196201324462891,
+            -10.182415962219238
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5086936950683594,
+              -0.18729113042354584
+            ],
+            [
+              3.4870128631591797,
+              -0.21271951496601105
+            ],
+            [
+              4.47653865814209,
+              -0.23875123262405396
+            ],
+            [
+              5.473128795623779,
+              -0.2509162724018097
+            ],
+            [
+              6.471582412719727,
+              -0.2624536156654358
+            ],
+            [
+              7.4707560539245605,
+              -0.26343679428100586
+            ],
+            [
+              8.465896606445312,
+              -0.2538352608680725
+            ],
+            [
+              9.461187362670898,
+              -0.24150802195072174
+            ],
+            [
+              10.457560539245605,
+              -0.232213094830513
+            ],
+            [
+              11.456439018249512,
+              -0.22561432421207428
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -5.5,
+            -1.8203125,
+            5.625,
+            6.71875,
+            -6.9375,
+            -6.78125,
+            -7.21875,
+            -10.1875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.515625,
+              -0.1923828125
+            ],
+            [
+              3.49609375,
+              -0.222412109375
+            ],
+            [
+              4.484375,
+              -0.2513427734375
+            ],
+            [
+              5.484375,
+              -0.2730712890625
+            ],
+            [
+              6.484375,
+              -0.2947998046875
+            ],
+            [
+              7.484375,
+              -0.30621337890625
+            ],
+            [
+              8.48046875,
+              -0.303955078125
+            ],
+            [
+              9.4765625,
+              -0.302734375
+            ],
+            [
+              10.47265625,
+              -0.30449676513671875
+            ],
+            [
+              11.47265625,
+              -0.30782318115234375
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-3",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 12.0,
+      "target_point": [
+        20.0,
+        3.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.0665903091430664,
+          "mae": 0.03889700770378113,
+          "rmse": 0.04186911320607901,
+          "relative_l2": 0.006691681308014662,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.039624929428100586,
+          "mae": 0.014496923238039017,
+          "rmse": 0.017591088036552203,
+          "relative_l2": 0.0032914957374093287,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.022067124024033546,
+      "checkpoints_max_displacement_m": 0.04212350398302078,
+      "checkpoints_final_displacement_m": 0.04212350398302078,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.00010013580322265625,
+      "speed_prob_total_variation": 0.00010025752271758392,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -7.3189215660095215,
+            -6.754090309143066,
+            3.1333580017089844,
+            7.642527103424072,
+            -3.4429805278778076,
+            -4.027654647827148,
+            -6.394668102264404,
+            -8.76418685913086
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.4959778785705566,
+              -0.18733857572078705
+            ],
+            [
+              3.4829235076904297,
+              -0.18013347685337067
+            ],
+            [
+              4.473743915557861,
+              -0.1532895416021347
+            ],
+            [
+              5.471324443817139,
+              -0.08782738447189331
+            ],
+            [
+              6.471815586090088,
+              -0.000979587435722351
+            ],
+            [
+              7.47472620010376,
+              0.11066830158233643
+            ],
+            [
+              8.475950241088867,
+              0.24788399040699005
+            ],
+            [
+              9.48003101348877,
+              0.3995436728000641
+            ],
+            [
+              10.48820686340332,
+              0.5634489059448242
+            ],
+            [
+              11.501333236694336,
+              0.7359445095062256
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -7.28125,
+            -6.6875,
+            3.09375,
+            7.59375,
+            -3.46875,
+            -4.0,
+            -6.34375,
+            -8.75
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.5,
+              -0.189453125
+            ],
+            [
+              3.4921875,
+              -0.184173583984375
+            ],
+            [
+              4.484375,
+              -0.159149169921875
+            ],
+            [
+              5.484375,
+              -0.096649169921875
+            ],
+            [
+              6.484375,
+              -0.017059326171875
+            ],
+            [
+              7.484375,
+              0.090850830078125
+            ],
+            [
+              8.484375,
+              0.224639892578125
+            ],
+            [
+              9.4921875,
+              0.370147705078125
+            ],
+            [
+              10.5,
+              0.528350830078125
+            ],
+            [
+              11.515625,
+              0.696319580078125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-4",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 8.0,
+      "target_point": [
+        10.0,
+        -3.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11879122257232666,
+          "mae": 0.03823728859424591,
+          "rmse": 0.05275727619128296,
+          "relative_l2": 0.007857391968770914,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.018222332000732422,
+          "mae": 0.005515424162149429,
+          "rmse": 0.00765399677239316,
+          "relative_l2": 0.0014593425391749338,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.009445242583751678,
+      "checkpoints_max_displacement_m": 0.01828690432012081,
+      "checkpoints_final_displacement_m": 0.01828690432012081,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.008053779602050781,
+      "speed_prob_total_variation": 0.0080537935718894,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            -5.560404300689697,
+            -1.9391037225723267,
+            5.614010334014893,
+            6.751005172729492,
+            -6.884558200836182,
+            -6.784133434295654,
+            -7.196201324462891,
+            -10.182415962219238
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.4853107929229736,
+              -0.23520158231258392
+            ],
+            [
+              3.469090223312378,
+              -0.38781917095184326
+            ],
+            [
+              4.430526256561279,
+              -0.6153865456581116
+            ],
+            [
+              5.3805012702941895,
+              -0.8733928203582764
+            ],
+            [
+              6.316860198974609,
+              -1.180741310119629
+            ],
+            [
+              7.236312389373779,
+              -1.5243041515350342
+            ],
+            [
+              8.134530067443848,
+              -1.882169246673584
+            ],
+            [
+              9.025815963745117,
+              -2.2417538166046143
+            ],
+            [
+              9.90984058380127,
+              -2.5905535221099854
+            ],
+            [
+              10.787527084350586,
+              -2.9241604804992676
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            -5.5,
+            -1.8203125,
+            5.625,
+            6.71875,
+            -6.9375,
+            -6.78125,
+            -7.21875,
+            -10.1875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.484375,
+              -0.236328125
+            ],
+            [
+              3.47265625,
+              -0.390625
+            ],
+            [
+              4.43359375,
+              -0.6201171875
+            ],
+            [
+              5.3828125,
+              -0.8779296875
+            ],
+            [
+              6.3203125,
+              -1.1865234375
+            ],
+            [
+              7.23828125,
+              -1.5341796875
+            ],
+            [
+              8.13671875,
+              -1.8955078125
+            ],
+            [
+              9.02734375,
+              -2.2548828125
+            ],
+            [
+              9.91015625,
+              -2.6064453125
+            ],
+            [
+              10.7890625,
+              -2.9423828125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "synthetic_nonzero-5",
+      "lidar_kind": "synthetic_nonzero",
+      "speed_mps": 2.0,
+      "target_point": [
+        5.0,
+        2.0
+      ],
+      "bare_repeat": {
+        "fp32": {
+          "bitwise_equal": true,
+          "mismatches": []
+        },
+        "bf16_amp": {
+          "bitwise_equal": true,
+          "mismatches": []
+        }
+      },
+      "outputs": {
+        "out.1": {
+          "shape": [
+            1,
+            8
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.1783837080001831,
+          "mae": 0.10177399218082428,
+          "rmse": 0.1188183375276669,
+          "relative_l2": 0.0234398677779445,
+          "numerically_exact": false
+        },
+        "out.2": {
+          "shape": [
+            1,
+            10,
+            2
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.011874675750732422,
+          "mae": 0.005084204021841288,
+          "rmse": 0.0059114986994474655,
+          "relative_l2": 0.0012649920223177312,
+          "numerically_exact": false
+        },
+        "out.3": {
+          "shape": [
+            1,
+            7,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.6015224456787109,
+          "mae": 0.04314024914436183,
+          "rmse": 0.058808228977167754,
+          "relative_l2": 0.007080108858082323,
+          "numerically_exact": false
+        },
+        "out.4": {
+          "shape": [
+            1,
+            11,
+            256,
+            256
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.float32",
+          "finite": true,
+          "max_abs": 0.36792850494384766,
+          "mae": 0.01884278562137612,
+          "rmse": 0.04265487373741952,
+          "relative_l2": 0.007491253550768978,
+          "numerically_exact": false
+        },
+        "out.5": {
+          "shape": [
+            1,
+            384,
+            1024
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.22168678045272827,
+          "mae": 0.0010047174583386702,
+          "rmse": 0.002936525558605914,
+          "relative_l2": 0.004487543273886807,
+          "numerically_exact": false
+        },
+        "out.6.0": {
+          "shape": [
+            1,
+            5,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.001291343942284584,
+          "mae": 9.597648295835024e-06,
+          "rmse": 4.15917282145903e-05,
+          "relative_l2": 0.03968327500619608,
+          "numerically_exact": false
+        },
+        "out.6.1": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.11064624786376953,
+          "mae": 0.00676091450623062,
+          "rmse": 0.011081943535027568,
+          "relative_l2": 0.0069730289064474735,
+          "numerically_exact": false
+        },
+        "out.6.2": {
+          "shape": [
+            1,
+            2,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.028390228748321533,
+          "mae": 0.003925293172869715,
+          "rmse": 0.005180666032369694,
+          "relative_l2": 0.009219126117524781,
+          "numerically_exact": false
+        },
+        "out.6.3": {
+          "shape": [
+            1,
+            12,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.43770313262939453,
+          "mae": 0.0659430468784971,
+          "rmse": 0.08532572777143203,
+          "relative_l2": 0.011403653472559307,
+          "numerically_exact": false
+        },
+        "out.6.4": {
+          "shape": [
+            1,
+            1,
+            64,
+            64
+          ],
+          "reference_dtype": "torch.float32",
+          "comparison_dtype": "torch.bfloat16",
+          "finite": true,
+          "max_abs": 0.008650824427604675,
+          "mae": 0.0015000768210029491,
+          "rmse": 0.0020286973969289874,
+          "relative_l2": 0.035662814658034024,
+          "numerically_exact": false
+        }
+      },
+      "checkpoints_mean_displacement_m": 0.007852149195969105,
+      "checkpoints_max_displacement_m": 0.012332816608250141,
+      "checkpoints_final_displacement_m": 0.010464904829859734,
+      "speed_top1_fp32": 3,
+      "speed_top1_bf16": 3,
+      "speed_prob_max_abs": 0.03432279825210571,
+      "speed_prob_total_variation": 0.034322794526815414,
+      "brake_probability_threshold": 0.9,
+      "brake_gate_fp32": false,
+      "brake_gate_bf16": false,
+      "reference_predictions": {
+        "logits": [
+          [
+            1.92958402633667,
+            1.790366291999817,
+            -3.2828524112701416,
+            4.757773399353027,
+            -7.462328910827637,
+            -5.689997673034668,
+            -4.238504886627197,
+            -7.693777084350586
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.2005043029785156,
+              -0.0080577302724123
+            ],
+            [
+              3.1906416416168213,
+              0.3268190920352936
+            ],
+            [
+              4.054350852966309,
+              0.7200237512588501
+            ],
+            [
+              4.841606140136719,
+              1.1527618169784546
+            ],
+            [
+              5.59047269821167,
+              1.580007553100586
+            ],
+            [
+              6.313577175140381,
+              1.9885330200195312
+            ],
+            [
+              7.057137489318848,
+              2.3324570655822754
+            ],
+            [
+              7.820156574249268,
+              2.6205406188964844
+            ],
+            [
+              8.587214469909668,
+              2.879289388656616
+            ],
+            [
+              9.342352867126465,
+              3.125737190246582
+            ]
+          ]
+        ]
+      },
+      "bf16_predictions": {
+        "logits": [
+          [
+            2.09375,
+            1.96875,
+            -3.265625,
+            4.59375,
+            -7.59375,
+            -5.75,
+            -4.3125,
+            -7.71875
+          ]
+        ],
+        "checkpoints": [
+          [
+            [
+              2.203125,
+              -0.006988525390625
+            ],
+            [
+              3.1953125,
+              0.328948974609375
+            ],
+            [
+              4.05859375,
+              0.723480224609375
+            ],
+            [
+              4.84765625,
+              1.155120849609375
+            ],
+            [
+              5.59765625,
+              1.582855224609375
+            ],
+            [
+              6.3203125,
+              1.991058349609375
+            ],
+            [
+              7.06640625,
+              2.334808349609375
+            ],
+            [
+              7.83203125,
+              2.623870849609375
+            ],
+            [
+              8.59765625,
+              2.883636474609375
+            ],
+            [
+              9.3515625,
+              3.130706787109375
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "wrapper_transparency": [
+    {
+      "case": "zero-0",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-0",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-1",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-1",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-2",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-2",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-3",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-3",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-4",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-4",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-5",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "zero-5",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-0",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-0",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-1",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-1",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-2",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-2",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-3",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-3",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-4",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-4",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-5",
+      "mode": "fp32",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    },
+    {
+      "case": "synthetic_nonzero-5",
+      "mode": "bf16_amp",
+      "disabled": {
+        "bitwise_equal": true,
+        "mismatches": []
+      },
+      "golden": {
+        "bitwise_equal": true,
+        "mismatches": []
+      }
+    }
+  ],
+  "fault_smoke": {
+    "module": "target_speed_network.2",
+    "dtype": "torch.bfloat16",
+    "target_invocations": 1,
+    "element": 0,
+    "bit": 15,
+    "changed_elements": 1,
+    "raw_xor_mask": "0x8000",
+    "before": [
+      [
+        3.578125,
+        1.2890625,
+        -7.5625,
+        4.9375,
+        -5.53125,
+        -6.59375,
+        -2.53125,
+        -6.96875
+      ]
+    ],
+    "after": [
+      [
+        -3.578125,
+        1.2890625,
+        -7.5625,
+        4.9375,
+        -5.53125,
+        -6.59375,
+        -2.53125,
+        -6.96875
+      ]
+    ],
+    "next_disabled_run": {
+      "bitwise_equal": true,
+      "mismatches": []
+    }
+  }
+}

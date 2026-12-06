@@ -1,0 +1,29 @@
+[91mUsing /home/liucheng/carla-fi/models/InternVL2-1B as the image encoder.[0m
+Using PEFT model
+trainable params: 17,596,416 || all params: 647,260,288 || trainable%: 2.7186
+LOADED fp32 {'torch.float32': 957195520} {'torch.float32': 800} {'vision_eager_modules': 24, 'language_attention_classes': {'Qwen2Attention': 24}, 'language_config': 'eager', 'greedy_commentary': True}
+BARE torch.float32 context-0 repeat_bitwise True
+BARE torch.float32 context-1 repeat_bitwise True
+BARE torch.float32 context-2 repeat_bitwise True
+BARE torch.float32 context-3 repeat_bitwise True
+CONTROL torch.float32 context-0 True True
+CONTROL torch.float32 context-1 True True
+CONTROL torch.float32 context-2 True True
+CONTROL torch.float32 context-3 True True
+[91mUsing /home/liucheng/carla-fi/models/InternVL2-1B as the image encoder.[0m
+Using PEFT model
+trainable params: 17,596,416 || all params: 647,260,288 || trainable%: 2.7186
+LOADED bf16 {'torch.bfloat16': 939599104, 'torch.float32': 17596416} {'torch.float32': 800} {'vision_eager_modules': 24, 'language_attention_classes': {'Qwen2Attention': 24}, 'language_config': 'eager', 'greedy_commentary': True}
+BARE torch.bfloat16 context-0 repeat_bitwise True
+BARE torch.bfloat16 context-1 repeat_bitwise True
+BARE torch.bfloat16 context-2 repeat_bitwise True
+BARE torch.bfloat16 context-3 repeat_bitwise True
+CONTROL torch.bfloat16 context-0 True True
+CONTROL torch.bfloat16 context-1 True True
+CONTROL torch.bfloat16 context-2 True True
+CONTROL torch.bfloat16 context-3 True True
+RESULT simlingo-results.json {"speed_waypoints": {"shape": [4, 10, 2], "fp32_output_dtype": "torch.float32", "bf16_output_dtype": "torch.bfloat16", "max_abs": 0.43358802795410156, "mae": 0.06156817029695958, "rmse": 0.11342582011010659, "relative_l2": 0.01333669168944499, "numerically_exact": false}, "route": {"shape": [4, 20, 2], "fp32_output_dtype": "torch.float32", "bf16_output_dtype": "torch.bfloat16", "max_abs": 0.11541366577148438, "mae": 0.019807840872817905, "rmse": 0.03162355068413384, "relative_l2": 0.004045625777684989, "numerically_exact": false}}
+/home/liucheng/carla-fi/src/simlingo/simlingo_training/models/encoder/internvl2_model.py:67: UserWarning: cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at ../aten/src/ATen/Context.cpp:79.)
+  cumsum_mask = torch.cumsum(mask.float(), dim=2)
+/home/liucheng/carla-fi/src/simlingo/simlingo_training/models/adaptors/adaptors.py:175: UserWarning: cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at ../aten/src/ATen/Context.cpp:79.)
+  prediction = self.heads[input_type](feature).cumsum(1)

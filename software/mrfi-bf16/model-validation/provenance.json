@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-06",
+  "mrfi": "2.1.0+bf16.1",
+  "source_revisions_from_installation_manifest": {
+    "simlingo": "RenzKa/simlingo 743b243afd6cf5ff51b9fa1f8cac86f22d569684",
+    "carla_garage": "48e6a6dbcb133220333bd65e242fbc2b492bb15b",
+    "MRFI": "fffasttime/MRFI f4e0d856148750518a83ac469647b9b0d604afa4"
+  },
+  "environment_versions_from_installation_manifest": {
+    "simlingo": {
+      "python": "3.8.18",
+      "torch": "2.2.0",
+      "torchvision": "0.17.0",
+      "transformers": "4.46.3",
+      "carla": "0.9.15",
+      "MRFI": "2.1.0+bf16.1",
+      "setuptools": "68.2.2"
+    },
+    "transfuser": {
+      "python": "3.10.15",
+      "torch": "2.5.0",
+      "torchvision": "0.20.0",
+      "transformers": "4.21.2",
+      "carla": "0.9.15",
+      "MRFI": "2.1.0+bf16.1",
+      "setuptools": "60.10.0"
+    }
+  },
+  "observed_gpu": "NVIDIA H100 PCIe",
+  "observed_driver": "580.173.02",
+  "simlingo_checkpoint_sha256": "ec8943723d266ee9f5f56f45d153a163b22616960bfccb741965ea5daa700d28",
+  "transfuser_checkpoint_sha256": "d6fbdc28f7398354beadc7cf6765d866457c957f7b470c88ba206e73311a3b44",
+  "transfuser_config_sha256": "895e3e9704ceda443169ca32aaef2712b1becf2d42473d7273071ec6ceda113e",
+  "input_image_sha256": "cad3eb5c004db080891bb279edc1a13cbd87f649d54d2d4e4a21cdae9256cb1d",
+  "artifact_sha256": {
+    "carla-smoke-rgb.png": "cad3eb5c004db080891bb279edc1a13cbd87f649d54d2d4e4a21cdae9256cb1d",
+    "README.md": "226db6c44d7be0852fd7a6150f1a0816cb3169630bd16a698cf2b4d7501df1a8",
+    "simlingo-results.json": "a8ebb79ef9e0002b715f9c628e833f3bebb8dd24c1bc91ff6d9d2037208c65e4",
+    "simlingo-run.txt": "2900397ec0160620044a8dff81aa356b786dfc53be349ba6b9a71e6d57718bef",
+    "simlingo_precision.py": "d90141efad017a6be0aa946006f59cc165bbdda07fe6f706f846e78c5d713715",
+    "summarize_results.py": "12f1844e55c8640c7dbb4aecba34511e3523710c5c33256038f820be5978dc2e",
+    "summary.json": "d3b63d73a4035fa6f72275c7c5339a65411b42651ce70a8a526d3368af77532c",
+    "transfuser-results.json": "ac811e884e59e26caa48868af4c0b73fa7f1211f47d02e57f1668e7f6e2b1584",
+    "transfuser-run.txt": "4da9b69165d57398a93296ebac915f12006bd5950628fbedc1351f9636279557",
+    "transfuser_precision.py": "bc32febb5de0fbddf3e53296ff4df786f26b16f699f52fc0d6a57d83d12d7ca7"
+  }
+}

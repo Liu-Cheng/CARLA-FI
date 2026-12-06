@@ -1,2 +1,4 @@
 # Unified diff context contains whitespace from the upstream source.
 software/mrfi-bf16/*.patch -whitespace
+# Keep archived model-validation text hashes stable across platforms.
+software/mrfi-bf16/model-validation/* text=auto eol=lf

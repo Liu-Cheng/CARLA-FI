@@ -1,0 +1,20 @@
+LOADED /home/liucheng/carla-fi/models/transfuser/pretrained_models/all_towns/model_0030_0.pth target target_speed_network.2
+/home/liucheng/carla-fi/src/carla_garage/team_code/model.py:991: UserWarning: cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at ../aten/src/ATen/Context.cpp:91.)
+  y_embed = not_mask.cumsum(1, dtype=torch.float32)
+/home/liucheng/carla-fi/src/carla_garage/team_code/model.py:992: UserWarning: cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at ../aten/src/ATen/Context.cpp:91.)
+  x_embed = not_mask.cumsum(2, dtype=torch.float32)
+/home/liucheng/carla-fi/src/carla_garage/team_code/model.py:919: UserWarning: cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at ../aten/src/ATen/Context.cpp:91.)
+  output = torch.cumsum(output, 1)
+BASELINE zero-0 0.010685615241527557 3 3
+BASELINE zero-1 0.010901552625000477 3 3
+BASELINE zero-2 0.05930708348751068 3 3
+BASELINE zero-3 0.04431990534067154 3 3
+BASELINE zero-4 0.02677861601114273 3 3
+BASELINE zero-5 0.01550768781453371 3 3
+BASELINE synthetic_nonzero-0 0.01783049665391445 3 3
+BASELINE synthetic_nonzero-1 0.017873940989375114 3 3
+BASELINE synthetic_nonzero-2 0.08379317075014114 3 3
+BASELINE synthetic_nonzero-3 0.04212350398302078 3 3
+BASELINE synthetic_nonzero-4 0.01828690432012081 3 3
+BASELINE synthetic_nonzero-5 0.012332816608250141 3 3
+REPORT transfuser-results.json
